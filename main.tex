@@ -1,0 +1,372 @@
+\documentclass[12pt, a4paper]{report}
+
+% ==========================================
+%                  PACKAGES
+% ==========================================
+\usepackage[T1]{fontenc}
+\usepackage[final]{microtype} 
+\usepackage{graphicx}
+\usepackage[
+  a4paper,
+  left=2cm,
+  right=2cm,
+  top=2.5cm,
+  bottom=3cm,        
+  headheight=2.8cm,
+  headsep=0.5cm,
+  footskip=1.5cm     
+]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{newtxtext, newtxmath} 
+\usepackage{eso-pic}   
+\usepackage{tikz}      
+\usepackage{fancyhdr}  
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+
+% ==========================================
+%               CONFIGURATION
+% ==========================================
+
+% --- Colors ---
+\definecolor{mycustomblue}{RGB}{51, 102, 255}
+\definecolor{mybrown}{RGB}{130,57,7}
+\definecolor{maroon}{RGB}{128,0,0}
+\definecolor{mybrown2}{RGB}{148,70,4}
+
+% --- Hyperref Setup ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdfauthor={Avaneesha},
+    pdftitle={Agricora Project Report}
+}
+
+% --- TOC/LOF/LOT Title Formatting ---
+\renewcommand{\cfttoctitlefont}{\hspace*{\fill}\Huge\bfseries}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+\renewcommand{\cftloftitlefont}{\hspace*{\fill}\Huge\bfseries}
+\renewcommand{\cftafterloftitle}{\hspace*{\fill}}
+\renewcommand{\cftlottitlefont}{\hspace*{\fill}\Huge\bfseries}
+\renewcommand{\cftafterlottitle}{\hspace*{\fill}}
+
+% --- Page Border Definition ---
+\newcommand\drawPageBorder{
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw [line width= 0.3pt, black]
+      ([xshift=25pt,yshift=25pt]current page.south west) rectangle
+      ([xshift=-25pt,yshift=-25pt]current page.north east);
+    \draw [line width= 3pt, black]
+      ([xshift=28pt,yshift=28pt]current page.south west) rectangle
+      ([xshift=-28pt,yshift=-28pt]current page.north east);
+  \end{tikzpicture}
+}
+
+% --- Header/Footer Logic ---
+\fancypagestyle{frontmatter}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage} 
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\fancypagestyle{maincontent}{
+  \fancyhf{}
+  \fancyhead[L]{Agricora}
+  \fancyhead[R]{\includegraphics[height=1.2cm,keepaspectratio]{cmrit_logo.png}}
+  \fancyfoot[L]{Dept of CS\&DS, CMRIT}
+  \fancyfoot[C]{2025--2026}
+  \fancyfoot[R]{Page \thepage}
+
+  \renewcommand{\headrulewidth}{2pt}
+  \renewcommand{\footrulewidth}{2pt}
+
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{%
+    \color{mybrown}%
+    \leaders\hrule height 4pt\hfill
+  }%
+}
+\renewcommand{\footrule}{%
+  \hbox to\headwidth{%
+    \color{mybrown}%
+    \leaders\hrule height 4pt\hfill
+  }%
+}
+}
+
+% Global bullet style change to open circles for second level lists
+\renewcommand{\labelitemii}{$\circ$}
+
+\usepackage{etoolbox}
+
+% ==========================================
+%             DOCUMENT START
+% ==========================================
+\begin{document}
+
+% --- FRONT MATTER START ---
+\AddToShipoutPictureBG{\drawPageBorder}
+
+% 1. TITLE PAGE
+\begin{titlepage}
+    \centering
+    {\Large \textbf{VISVESVARAYA TECHNOLOGICAL UNIVERSITY}}\par
+    {\large Jnana Sangama, Belgaum-590018}\par
+    \vspace{1cm}
+    
+    \includegraphics[width=0.2\textwidth]{vtu_logo.jpg}\par\vspace{0.5cm}
+    
+  \vspace{0.5cm}
+{\color{mycustomblue}
+{\large A PROJECT REPORT (BCD786) ON}\par
+\vspace{0.5cm}
+{\Huge \textbf{"Agricora"}}\par}
+\vspace{0.5cm}
+{\large \textbf{Submitted in Partial fulfillment of the Requirements for the Degree of}}\par
+{\large \textbf{Bachelor of Engineering in Computer Science Engineering \\(Data Science)}}\par
+\vspace{0.5cm}
+{\large By}\par
+\vspace{0.5cm}
+{\color{mybrown2}
+{\large \textbf{H Avaneesha (1CR23CD023)}}\par
+\vspace{0.3cm}
+{\large \textbf{KARTHIK CHANDRASHEKHAR BHAT (1CR24CD400)}}\par
+\vspace{0.3cm}
+{\large \textbf{Nihar R (1CR24CD401)}}\par
+\vspace{0.3cm}
+{\large \textbf{Vikas L (1CR24CD405)}}\par}
+\vspace{0.5cm}
+{\color{mycustomblue}
+{\large Under the Guidance of,}\par
+\vspace{0.3cm}
+{\large \textbf{Mr. Ajay Kumar}}\par
+\vspace{0.3cm}
+{\large Assistant Professor, Dept. of AI\&DS}\par}
+\vspace{0.5cm}
+    
+    \includegraphics[width=0.3\textwidth]{cmrit_logo.png}\par
+    
+    \vspace{0.3cm}
+    { \color{maroon} \textbf{DEPARTMENT OF COMPUTER SCIENCE ENGINEERING \& DATA SCIENCE}}\par
+    \vspace{0.3cm}
+    {\large \textbf{CMR INSTITUTE OF TECHNOLOGY}}\par
+    \vspace{0.3cm}
+    {\large \#132, AECS LAYOUT, IT PARK ROAD, KUNDALAHALLI, BANGALORE-560037}\par
+\end{titlepage}
+
+% 2. CERTIFICATE 
+\clearpage
+
+\setlength{\footskip}{15mm} 
+\pagenumbering{roman} 
+\setcounter{page}{2}
+
+\begin{center}
+    {\Large \textbf{CMR INSTITUTE OF TECHNOLOGY}}\par
+    \vspace{0.3cm}
+    {\large \#132, AECS LAYOUT, IT PARK ROAD, KUNDALAHALLI, BANGALORE-560037}\par
+    \vspace{0.3cm}
+    { \color{maroon} \textbf{DEPARTMENT OF COMPUTER SCIENCE ENGINEERING \& DATA SCIENCE}}\par
+    \vspace{1cm}
+    
+    \includegraphics[width=0.3\textwidth]{cmrit_logo.png}\par\vspace{1cm}
+    
+    {\Huge\bfseries {CERTIFICATE}}\par
+    \vspace{0.5cm}
+\end{center}
+\setlength{\parindent}{0pt}
+\large
+Certified that the project work entitled \textbf{``Agricora''} carried out by \textbf{Mr. H Avaneesha, USN 1CR23CD023}, \textbf{Mr. Karthik Chandrashekhar Bhat, USN 1CR24CD400}, \textbf{Mr. Nihar R, USN 1CR23CD401}, \textbf{Mr. Vikas L, USN 1CR24CD405}, bonafide students of CMR Institute of Technology, in partial fulfillment for the award of Bachelor of Engineering in Computer Science Engineering \& Data Science of the Visveswaraya Technological University, Belgaum during the year 2025-2026. It is certified that all corrections/suggestions indicated for Internal Assessment have been incorporated in the Report deposited in the departmental library. The project report has been approved as it satisfies the academic requirements in respect of Project work prescribed for the said Degree.
+
+\vspace{1.5cm}
+
+\begin{tabularx}{\textwidth}{ >{\centering}X >{\centering}X >{\centering\arraybackslash}X }
+\hrulefill & \hrulefill & \hrulefill \\
+\textbf{Mr. Ajay Kumar} & \textbf{Dr. Shanthi. M.B.} & \textbf{Dr. Sanjay Jain} \\
+ Assistant Professor & Professor \& HOD & Principal \\
+ Dept. of AI\&DS, & Dept. of AI\&DS, & CMRIT \\
+ CMRIT & CMRIT & \\
+\end{tabularx}
+
+\vspace{0.1cm}
+
+\begin{center}
+    \begin{tabular*}{0.8\textwidth}{l @{\extracolsep{\fill}} r}
+        \multicolumn{2}{c}{\textbf{External Viva}} \\[0.5em]
+        \hspace*{-0.7cm}\textbf{Name of the Examiners} &
+        \textbf{Signature with Date} \\[1em]
+        \hspace*{-0.7cm}1. \hrulefill & \hrulefill \\[1em]
+        \hspace*{-0.7cm}2. \hrulefill & \hrulefill \\
+    \end{tabular*}
+\end{center}
+
+\newpage
+
+% 3. DECLARATION 
+\begin{center}
+    {\Huge \bfseries {DECLARATION}}\par
+    \vspace{1cm}
+\end{center}
+\large
+We, the students of Computer Science Engineering \& Data Science, CMR Institute of Technology, Bangalore declare that the work entitled \textbf{``Agricora''} has been successfully completed under the guidance of \textbf{Mr. Ajay Kumar}, Artificial Intelligence \& Data Science Department, CMR Institute of Technology, Bangalore.
+
+\vspace{0.5cm}
+This dissertation work is submitted in partial fulfillment of the requirements for the award of Degree of Bachelor of Engineering in Computer Science Engineering \& Data Science during the academic year 2025-2026. Further, the matter embodied in the project report has not been submitted previously by anybody for the award of any degree or diploma to any university.
+
+\begin{flushleft}
+    Place: Bengaluru \\
+    Date:  
+\end{flushleft}
+
+\vspace{1cm}
+\begin{tabular}{p{0.6\linewidth} p{0.3\linewidth}}
+\textbf{Team Members} & \textbf{Signature} \\[1em]
+H Avaneesha (1CR23CD023) & \hrulefill \\[2em]
+Karthik Chandrashekhar Bhat (1CR24CD400) & \hrulefill \\[2em]
+Nihar R (1CR24CD401) & \hrulefill \\[2em]
+Vikas L (1CR24CD405) & \hrulefill \\
+\end{tabular}
+\newpage
+
+\pagestyle{frontmatter} 
+
+% 4. ABSTRACT
+\begin{center}
+    {\huge\bfseries ABSTRACT}
+\end{center}
+\vspace{1cm}
+Agriculture is one of the most critical sectors supporting global food production and economic stability. However, crop diseases pose a severe threat to agricultural yields, causing significant financial losses to farmers. Traditional disease diagnosis heavily relies on manual inspection by experts, which is often time-consuming, costly, and inaccessible in rural areas. While Artificial Intelligence (AI) and Deep Learning models have demonstrated high accuracy in identifying crop diseases from leaf images, most existing solutions function as opaque "black boxes." This lack of interpretability reduces farmer trust and fails to provide comprehensive, actionable guidance on disease treatment and prevention.
+\\
+
+This project introduces \textbf{Agricora}, an Explainable RAG AI-Based Crop Disease Identification and Recommendation System designed to address these challenges. Agricora leverages a sophisticated deep learning pipeline anchored by an EfficientNet Convolutional Neural Network to accurately classify crop diseases from user-uploaded leaf images. To ensure transparency, the system integrates Gradient-weighted Class Activation Mapping (Grad-CAM), which generates visual heatmaps highlighting the exact regions of the leaf that led to the AI's prediction. 
+\\
+
+Furthermore, to bridge the gap between diagnosis and actionable treatment, Agricora utilizes a Retrieval-Augmented Generation (RAG) framework powered by ChromaDB, LangChain, and Large Language Models (LLMs). Instead of generic advice, the system semantically searches a curated vector database of trusted agricultural documents to synthesize highly relevant, context-aware recommendations regarding symptoms, causes, treatment methods, fertilizers, and preventive measures. Built on a modern FastAPI backend and a responsive React.js frontend, Agricora provides a transparent, robust, and intelligent decision-support tool that empowers farmers to manage crop health efficiently and sustainably.
+\\
+\newpage
+
+% 5. ACKNOWLEDGEMENT
+\begin{center}
+    {\huge\bfseries ACKNOWLEDGEMENT}
+\end{center}
+\vspace{1cm}
+I take this opportunity to express my sincere gratitude and respect to CMR Institute of Technology, Bengaluru, for providing me a platform to pursue my studies. I have great pleasure in expressing my deep sense of gratitude to \textbf{Dr. Sanjay Jain}, Principal, and \textbf{Dr. Shanthi M.B.}, Professor and Head, Department of Artificial Intelligence \& Data Science, for their constant encouragement and support.
+\\
+
+I consider it a privilege to express my sincere gratitude to my guide, \textbf{Mr. Ajay Kumar}, Assistant Professor, Dept. of AI\&DS, for his valuable guidance throughout the tenure of this review. I also extend my thanks to all the faculty members of the Department of Artificial Intelligence \& Data Science who directly or indirectly encouraged me.
+\\
+
+Finally, I would like to thank my parents and friends for all the moral support they have given me during the completion of this work.
+
+\newpage
+
+% 6. TOC, LOF, LOT
+\tableofcontents
+\newpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\newpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\newpage
+
+% 7. ABBREVIATIONS
+\begin{center}
+    \Huge\bfseries
+    LIST OF ABBREVIATIONS
+\end{center}
+\addcontentsline{toc}{chapter}{LIST OF ABBREVIATIONS}
+\vspace{1cm}
+
+    \begin{tabular}{ll}
+        \textbf{AI} & ARTIFICIAL INTELLIGENCE \\
+        \textbf{DL} & DEEP LEARNING \\
+        \textbf{ML} & MACHINE LEARNING \\
+        \textbf{XAI} & EXPLAINABLE ARTIFICIAL INTELLIGENCE \\
+        \textbf{RAG} & RETRIEVAL-AUGMENTED GENERATION \\
+        \textbf{CNN} & CONVOLUTIONAL NEURAL NETWORK \\
+        \textbf{LLM} & LARGE LANGUAGE MODEL \\
+        \textbf{Grad-CAM} & GRADIENT-WEIGHTED CLASS ACTIVATION MAPPING \\
+        \textbf{UI} & USER INTERFACE \\
+        \textbf{API} & APPLICATION PROGRAMMING INTERFACE \\
+        \textbf{JSON} & JAVASCRIPT OBJECT NOTATION \\
+    \end{tabular}
+
+\newpage
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{Agricora}
+  \fancyhead[R]{\includegraphics[height=1.2cm]{cmrit_logo.png}}
+  \fancyfoot[L]{Dept of CS\&DS, CMRIT}
+  \fancyfoot[C]{2025--2026}
+  \fancyfoot[R]{Page \thepage}
+  \renewcommand{\headrulewidth}{2pt}
+  \renewcommand{\footrulewidth}{2pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{%
+    \color{mybrown}%
+    \leaders\hrule height 4pt\hfill
+  }%
+}
+\renewcommand{\footrule}{%
+  \hbox to\headwidth{%
+    \color{mybrown}%
+    \leaders\hrule height 4pt\hfill
+  }%
+}
+}
+% ==========================================
+%           MAIN CONTENT STARTS
+% ==========================================
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}
+  {\chaptername\ \thechapter}
+  {10pt}
+  {\Huge}
+  
+\titlespacing*{\chapter}
+  {0pt}
+  {0pt}   
+  {30pt}
+\ClearShipoutPictureBG
+
+\setlength{\footskip}{1cm} 
+\pagestyle{maincontent} 
+\pagenumbering{arabic} 
+\setcounter{page}{1} 
+
+% ==========================================
+%           CHAPTER INCLUSIONS
+% ==========================================
+
+\input{Chapter_1_Introduction}
+\input{Chapter_2_Literature_Survey}
+\input{Chapter_3_Proposed_Model}
+
+\input{Chapter_4_Implementation}
+\input{Chapter_5_Results}
+\input{Chapter_6_Screenshots}
+\input{Chapter_7_Testing}
+% \input{Chapter_8_Conclusion}
+% \input{Chapter_9_Future_Scope}
+
+\cleardoublepage
+
+% REFERENCES
+\addcontentsline{toc}{chapter}{References}
+\nocite{*}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document} 
