@@ -1,0 +1,179 @@
+# Agricultural Knowledge Registry
+# Single source of truth for crops, organizations, and authority scores.
+
+organizations:
+  FAO:
+    authority_score: 0.90
+    country: "International"
+  ICAR:
+    authority_score: 0.95
+    country: "India"
+  UC IPM:
+    authority_score: 1.00
+    country: "USA"
+  IRRI:
+    authority_score: 1.00
+    country: "Philippines"
+  Penn State Extension:
+    authority_score: 1.00
+    country: "USA"
+  Cornell:
+    authority_score: 0.95
+    country: "USA"
+  USDA:
+    authority_score: 0.95
+    country: "USA"
+  CIMMYT:
+    authority_score: 1.00
+    country: "International"
+  PAU:
+    authority_score: 0.85
+    country: "India"
+
+crops:
+  tomato:
+    scientific_name: "Solanum lycopersicum"
+    aliases: ["Love apple"]
+    preferred_organizations:
+      - "UC IPM"
+      - "ICAR"
+      - "FAO"
+    document_types:
+      - disease_management
+      - ipm
+      - production
+      - extension
+      - government
+      - best_practices
+    diseases:
+      early_blight:
+        canonical_name: "Early Blight"
+        scientific_name: "Alternaria solani"
+        aliases:
+          - "Early Blight"
+          - "Alternaria Leaf Blight"
+          - "Alternaria solani"
+          - "Target Spot"
+
+  apple:
+    scientific_name: "Malus domestica"
+    aliases: ["Orchard apple"]
+    preferred_organizations:
+      - "Penn State Extension"
+      - "Cornell"
+      - "USDA"
+    document_types:
+      - disease_management
+      - ipm
+      - production
+      - extension
+      - government
+      - best_practices
+    diseases:
+      apple_scab:
+        canonical_name: "Apple Scab"
+        scientific_name: "Venturia inaequalis"
+        aliases:
+          - "Apple Scab"
+          - "Venturia inaequalis"
+
+  rice:
+    scientific_name: "Oryza sativa"
+    aliases: ["Paddy", "Asian rice"]
+    preferred_organizations:
+      - "IRRI"
+      - "ICAR"
+      - "FAO"
+    document_types:
+      - disease_management
+      - ipm
+      - production
+      - extension
+      - government
+      - best_practices
+    diseases: {}
+
+  corn:
+    scientific_name: "Zea mays"
+    aliases: ["Maize"]
+    preferred_organizations:
+      - "CIMMYT"
+      - "USDA"
+      - "FAO"
+      - "PAU"
+    document_types:
+      - disease_management
+      - ipm
+      - production
+      - extension
+      - government
+      - best_practices
+    diseases: {}
+
+  potato:
+    scientific_name: "Solanum tuberosum"
+    aliases: ["Spud"]
+    preferred_organizations:
+      - "ICAR"
+      - "Penn State Extension"
+      - "UAS Bangalore"
+      - "CIP"
+    document_types:
+      - disease_management
+      - ipm
+      - production
+      - extension
+      - government
+      - best_practices
+    diseases:
+      late_blight:
+        canonical_name: "Late Blight"
+        scientific_name: "Phytophthora infestans"
+        aliases:
+          - "Late Blight"
+          - "Potato Blight"
+      early_blight:
+        canonical_name: "Early Blight"
+        scientific_name: "Alternaria solani"
+        aliases:
+          - "Early Blight"
+  cassava:
+    scientific_name: "Manihot esculenta"
+    aliases: ["Yuca"]
+    document_types: [disease_management, ipm, production, extension, government, best_practices]
+    diseases: {}
+  cherry:
+    scientific_name: "Prunus avium"
+    aliases: ["Sweet cherry"]
+    document_types: [disease_management, ipm, production, extension, government, best_practices]
+    diseases: {}
+  grape:
+    scientific_name: "Vitis vinifera"
+    aliases: ["Vinevine"]
+    document_types: [disease_management, ipm, production, extension, government, best_practices]
+    diseases: {}
+  orange:
+    scientific_name: "Citrus sinensis"
+    aliases: ["Sweet orange"]
+    document_types: [disease_management, ipm, production, extension, government, best_practices]
+    diseases: {}
+  peach:
+    scientific_name: "Prunus persica"
+    aliases: ["Peach tree"]
+    document_types: [disease_management, ipm, production, extension, government, best_practices]
+    diseases: {}
+  pepper:
+    scientific_name: "Capsicum annuum"
+    aliases: ["Bell pepper"]
+    document_types: [disease_management, ipm, production, extension, government, best_practices]
+    diseases: {}
+  squash:
+    scientific_name: "Cucurbita pepo"
+    aliases: ["Zucchini"]
+    document_types: [disease_management, ipm, production, extension, government, best_practices]
+    diseases: {}
+  strawberry:
+    scientific_name: "Fragaria x ananassa"
+    aliases: ["Garden strawberry"]
+    document_types: [disease_management, ipm, production, extension, government, best_practices]
+    diseases: {}

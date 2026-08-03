@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}Diagnose - Crop Disease Detection{% endblock %}
+
+{% block extra_css %}
+<style>
+    .upload-container {
+        border: 1px dashed var(--m-hairline-dark, #a8a8aa);
+        border-radius: 12px;
+        padding: 48px;
+        text-align: center;
+        background-color: var(--m-surface);
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+    .upload-container:hover, .upload-container.dragover {
+        border: 2px solid var(--m-brand-green);
+        background-color: rgba(0, 212, 164, 0.05);
+        padding: 47px; /* compensate for border width */
+    }
+    .upload-icon {
+        font-size: 2.5rem;
+        color: var(--m-steel);
+        margin-bottom: 12px;
+        transition: color 0.2s ease;
+        pointer-events: none;
+    }
+    .upload-container h5, .upload-container p {
+        pointer-events: none;
+    }
+    .upload-container:hover .upload-icon {
+        color: var(--m-brand-green);
+    }
+    #imagePreview {
+        max-width: 100%;
+        max-height: 300px;
+        border-radius: 8px;
+        display: none;
+        margin: 0 auto;
+        border: 1px solid var(--m-hairline);
+    }
+    .loader {
+        display: none;
+        margin: 20px auto;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5 pt-3">
+    <div class="col-md-8 col-lg-6">
+        <div class="card card-base shadow-none">
+            <h2 class="h3 fw-bold text-center mb-2">Diagnostic Engine</h2>
+            <p class="text-steel text-center mb-4 small">Upload a clear photo of the plant leaf. For best results, ensure the leaf fills the frame and is well-lit.</p>
+            
+            <form action="{{ url_for('diagnose.diagnose') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
+                <div class="upload-container" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                    <i class="bi bi-image upload-icon"></i>
+                    <h5 class="fw-bold mb-1" style="font-size: 16px;">Drop image here or click to browse</h5>
+                    <p class="text-steel small mb-0 font-mono" style="font-size: 13px;">Accepts .JPG, .JPEG, .PNG up to 16MB</p>
+                    <input type="file" name="image" id="fileInput" class="d-none" accept=".png, .jpg, .jpeg" required>
+                </div>
+
+                <div class="text-center mt-4">
+                    <img id="imagePreview" alt="Image Preview">
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                        Run Inference
+                    </button>
+                </div>
+
+                <div class="loader" id="loadingSpinner">
+                    <div class="text-center mb-4">
+                        <div class="spinner-border" style="color: var(--m-brand-green);" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-steps font-mono small text-steel" style="max-width: 380px; margin: 0 auto; text-align: left;">
+                        <div class="workflow-step" id="step-1"><i class="bi bi-circle me-2"></i> Searching trusted agricultural organizations...</div>
+                        <div class="workflow-step ms-4" id="step-2" style="display:none;"><i class="bi bi-circle me-2"></i> Government of India</div>
+                        <div class="workflow-step ms-4" id="step-3" style="display:none;"><i class="bi bi-circle me-2"></i> ICAR</div>
+                        <div class="workflow-step ms-4" id="step-4" style="display:none;"><i class="bi bi-circle me-2"></i> Agricultural Universities</div>
+                        <div class="workflow-step ms-4" id="step-5" style="display:none;"><i class="bi bi-circle me-2"></i> International Research Organizations</div>
+                        <div class="workflow-step mt-2" id="step-6" style="display:none;"><i class="bi bi-circle me-2"></i> Retrieving agricultural guidance...</div>
+                        <div class="workflow-step" id="step-7" style="display:none;"><i class="bi bi-circle me-2"></i> Analyzing recommendations...</div>
+                        <div class="workflow-step" id="step-8" style="display:none;"><i class="bi bi-circle me-2"></i> Comparing trusted sources...</div>
+                        <div class="workflow-step" id="step-9" style="display:none;"><i class="bi bi-circle me-2"></i> Generating advisory...</div>
+                        <div class="workflow-step" id="step-10" style="display:none;"><i class="bi bi-circle me-2"></i> Preparing final report...</div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const fileInput = document.getElementById('fileInput');
+    const imagePreview = document.getElementById('imagePreview');
+    const dropZone = document.getElementById('dropZone');
+    const submitBtn = document.getElementById('submitBtn');
+    const uploadForm = document.getElementById('uploadForm');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+
+    fileInput.addEventListener('change', function(e) {
+        handleFiles(this.files);
+    });
+
+    // Drag and Drop support
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('dragover');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            handleFiles(e.dataTransfer.files);
+        }
+    });
+
+    function handleFiles(files) {
+        if (files && files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagePreview.src = e.target.result;
+                imagePreview.style.display = 'block';
+                dropZone.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+            reader.readAsDataURL(files[0]);
+        }
+    }
+
+    uploadForm.addEventListener('submit', function() {
+        submitBtn.style.display = 'none';
+        loadingSpinner.style.display = 'block';
+        
+        // Simulate workflow progression
+        const steps = [
+            { id: 'step-1', delay: 200 },
+            { id: 'step-2', delay: 800 },
+            { id: 'step-3', delay: 1400 },
+            { id: 'step-4', delay: 2000 },
+            { id: 'step-5', delay: 2600 },
+            { id: 'step-6', delay: 3200 },
+            { id: 'step-7', delay: 4500 },
+            { id: 'step-8', delay: 5500 },
+            { id: 'step-9', delay: 6500 },
+            { id: 'step-10', delay: 7500 }
+        ];
+        
+        steps.forEach((step, index) => {
+            setTimeout(() => {
+                const el = document.getElementById(step.id);
+                if (el) {
+                    el.style.display = 'block';
+                    if (index > 0 && index < 5) {
+                        el.innerHTML = `<i class="bi bi-check2 text-success me-2"></i> <span class="text-steel">${el.innerText}</span>`;
+                    } else {
+                        el.innerHTML = `<i class="bi bi-check-circle-fill text-success me-2"></i> <span class="text-ink fw-medium">${el.innerText}</span>`;
+                    }
+                }
+            }, step.delay);
+        });
+    });
+</script>
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+{% endblock %}

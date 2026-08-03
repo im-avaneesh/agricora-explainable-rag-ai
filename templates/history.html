@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Prediction History - Crop Disease Detection{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-3">
+    <div class="row mb-5">
+        <div class="col-12 d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="display-lg fw-bold text-ink mb-2" style="letter-spacing: -1.5px;">History log</h1>
+                <p class="text-steel mb-0">Chronological record of all model inferences.</p>
+            </div>
+            <a href="{{ url_for('diagnose.diagnose') }}" class="btn btn-primary rounded-pill fw-medium">
+                New Scan
+            </a>
+        </div>
+    </div>
+        
+    <div class="card card-base p-0 overflow-hidden shadow-none mb-5">
+        <div class="table-responsive">
+            <table class="table mb-0 border-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4 border-0">Source Image</th>
+                        <th class="border-0">Date & Source</th>
+                        <th class="border-0">Crop</th>
+                        <th class="border-0">Diagnosis</th>
+                        <th class="border-0">Confidence</th>
+                        <th class="border-0">Explainability</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td class="ps-4">
+                            {% if record.gradcam_path %}
+                            <img src="{{ url_for('static', filename='uploads/' + record.gradcam_path) }}" 
+                                 alt="Source Image" class="rounded-3 border border-hairline-soft" style="width: 48px; height: 48px; object-fit: cover;">
+                            {% else %}
+                            <div class="rounded-3 border border-hairline-soft bg-surface-soft d-flex align-items-center justify-content-center text-steel" style="width: 48px; height: 48px;" title="Image unavailable">
+                                <i class="bi bi-leaf text-muted"></i>
+                            </div>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="font-mono text-steel small mb-1">{{ record.timestamp[:19] }}</div>
+                            <div class="badge bg-surface-soft border-hairline text-steel rounded-pill" style="font-size: 10px;">
+                                {{ record.provider }}
+                            </div>
+                        </td>
+                        <td class="fw-semibold text-ink">{{ record.crop }}</td>
+                        <td>
+                            {% if record.disease.lower() == 'healthy' %}
+                                <span class="badge badge-green"><i class="bi bi-check2-circle me-1"></i> Healthy</span>
+                            {% else %}
+                                <span class="badge badge-danger"><i class="bi bi-exclamation-circle me-1"></i> {{ record.disease }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="font-mono text-charcoal">{{ "%.1f"|format(record.cnn_confidence) }}%</td>
+                        <td>
+                            {% if record.ake_confidence != 'Unknown' %}
+                                <span class="text-charcoal font-mono small">{{ record.ake_confidence }}</span><br>
+                                <span class="text-steel font-mono" style="font-size: 10px;">{{ record.source_diversity }} sources</span>
+                            {% else %}
+                                <span class="text-muted small font-mono">N/A</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <div class="py-4">
+                                <i class="bi bi-inbox text-steel opacity-50 display-4 d-block mb-3"></i>
+                                <h5 class="fw-bold text-ink">No inferences found</h5>
+                                <p class="text-steel small">Upload an image to start populating your history.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

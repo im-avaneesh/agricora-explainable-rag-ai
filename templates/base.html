@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Crop Disease Detection{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>🌱</text></svg>">
+    <!-- Agricora CSS -->
+    <link href="{{ url_for('static', filename='agricora.css') }}" rel="stylesheet">
+    <style>
+        [data-bs-theme="dark"] {
+            --m-canvas-rgb: 0, 0, 0;
+        }
+        :root {
+            --m-canvas-rgb: 238, 243, 232;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100 bg-canvas">
+
+    <!-- Navigation -->
+    <div class="fixed-top pt-4 px-3" style="pointer-events: none; z-index: 1030;">
+        <nav class="navbar navbar-expand-lg nav-pill-container px-4 py-3" style="pointer-events: auto;">
+            <div class="container-fluid p-0">
+                <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="{{ url_for('home.index') }}">
+                    <i class="bi bi-leaf-fill" style="color: var(--m-brand-green) !important;"></i> 
+                    <span class="fw-bold" style="font-size: 1.1rem; letter-spacing: -0.5px;">Agricora AI</span>
+                </a>
+                
+                <button class="navbar-toggler border-0 shadow-none p-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon" style="width: 1.2em; height: 1.2em;"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto align-items-center gap-3 gap-lg-5 mt-3 mt-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link px-4 py-2 rounded-pill {% if request.endpoint == 'home.index' %}bg-surface-soft fw-medium{% endif %}" href="{{ url_for('home.index') }}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-4 py-2 rounded-pill {% if request.endpoint == 'dashboard.dashboard' %}bg-surface-soft fw-medium{% endif %}" href="{{ url_for('dashboard.dashboard') }}">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-4 py-2 rounded-pill {% if request.endpoint == 'history.history' %}bg-surface-soft fw-medium{% endif %}" href="{{ url_for('history.history') }}">History</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center justify-content-center gap-4 mt-3 mt-lg-0 ps-lg-4">
+                        <button id="themeToggle" aria-label="Toggle Theme" class="btn btn-sm btn-link text-ink text-decoration-none shadow-none">
+                            <i class="bi bi-moon-stars-fill fs-5"></i>
+                        </button>
+                        <a href="{{ url_for('diagnose.diagnose') }}" class="btn btn-nav-cta rounded-pill px-4 py-2 fw-medium text-decoration-none">
+                            Start Diagnosis
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="container mt-4">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm border-hairline rounded-3" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 mt-auto" style="background-color: var(--m-surface); border-top: 1px solid var(--m-hairline); transition: background-color 0.3s ease, border-color 0.3s ease;">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-5 col-md-6">
+                    <h5 class="fw-bold text-ink mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-leaf-fill" style="color: var(--m-brand-green);"></i> Agricora AI
+                    </h5>
+                    <p class="text-steel small mb-0">Explainable Agricultural Intelligence. Empowering agriculture through evidence-based AI diagnostics.</p>
+                </div>
+                <div class="col-lg-5 col-md-6 offset-lg-2">
+                    <div class="row">
+                        <div class="col-6">
+                            <h6 class="text-ink fw-semibold mb-3 small text-uppercase" style="letter-spacing: 0.5px;">Product</h6>
+                            <ul class="list-unstyled d-flex flex-column gap-2 small">
+                                <li><a href="{{ url_for('diagnose.diagnose') }}" class="text-steel text-decoration-none hover-ink">Diagnose</a></li>
+                                <li><a href="{{ url_for('dashboard.dashboard') }}" class="text-steel text-decoration-none hover-ink">Analytics</a></li>
+                                <li><a href="{{ url_for('history.history') }}" class="text-steel text-decoration-none hover-ink">History</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="text-ink fw-semibold mb-3 small text-uppercase" style="letter-spacing: 0.5px;">Contact</h6>
+                            <ul class="list-unstyled d-flex flex-column gap-2 small">
+                                <li>
+                                    <span class="text-steel d-block mb-1">Email:</span>
+                                    <a href="mailto:bhatavaneesha5@gmail.com" class="text-steel text-decoration-none hover-ink">bhatavaneesha5@gmail.com</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-hairline-soft pt-4 mt-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <small class="text-steel">&copy; 2026 Agricora AI. All rights reserved.</small>
+                <div class="d-flex gap-4">
+                    <a href="https://github.com/im-avaneesh" target="_blank" class="text-steel hover-ink transition-colors"><i class="bi bi-github fs-5"></i></a>
+                    <a href="https://www.linkedin.com/in/avaneeshh/" target="_blank" class="text-steel hover-ink transition-colors"><i class="bi bi-linkedin fs-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Dark Mode JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const getStoredTheme = () => localStorage.getItem('theme');
+            const setStoredTheme = theme => localStorage.setItem('theme', theme);
+            const getPreferredTheme = () => {
+                const storedTheme = getStoredTheme();
+                if (storedTheme) return storedTheme;
+                return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            };
+            const setTheme = theme => {
+                document.documentElement.setAttribute('data-bs-theme', theme);
+                const icon = document.querySelector('#themeToggle i');
+                if (theme === 'dark') {
+                    icon.classList.remove('bi-moon-stars-fill');
+                    icon.classList.add('bi-sun-fill', 'text-warning');
+                } else {
+                    icon.classList.remove('bi-sun-fill', 'text-warning');
+                    icon.classList.add('bi-moon-stars-fill');
+                }
+            };
+            
+            setTheme(getPreferredTheme());
+            
+            document.getElementById('themeToggle').addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                setTheme(newTheme);
+                setStoredTheme(newTheme);
+            });
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

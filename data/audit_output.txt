@@ -1,0 +1,104 @@
+==================================================
+STARTING E2E RAG TRACE
+==================================================
+CNN Prediction: Tomato -> Early Blight
+
+
+==================================================
+EXACT PROMPT SENT TO GEMINI
+==================================================
+
+        You are an expert Agricultural Knowledge Engine.
+        You MUST generate a highly professional, expert-level agricultural management plan using ONLY the provided evidence.
+        Do NOT hallucinate external knowledge. If information is missing, output 'Information not available in current knowledge base.'
+        
+        CRITICAL GENERATION RULES:
+        1. Write naturally, as if you are the domain expert writing a textbook or professional advisory.
+        2. NEVER mention the retrieval process, the PDFs, or the documents themselves.
+        3. NEVER use phrases like "Based on the evidence", "According to document [1]", "As described in the retrieved text", or "The evidence suggests".
+        4. Do NOT summarize the documents. Synthesize the facts directly into your explanation.
+        5. You MUST cite your sources seamlessly at the end of factual statements using inline tags (e.g., [1], [2]).
+           Example: "Late blight is caused by Phytophthora infestans and spreads rapidly under cool, humid conditions.[1]"
+        
+        Respond ONLY with a valid JSON object strictly matching this schema:
+        {
+            "disease_overview": "string",
+            "symptoms": "string",
+            "causes": "string",
+            "organic_treatment": "string",
+            "chemical_treatment": "string",
+            "ipm": "string",
+            "prevention": "string",
+            "farmer_advisory": "string"
+        }
+        
+
+EVIDENCE:
+[1] Source: UC IPM - UC IPM Tomato Diseases.pdf
+Alternaria solani causes early blight in tomatoes. Lesions on stems and fruit may also occur. Stem lesions are dark, sunken, and often have concentric rings. Fruit infections typically occur at the stem end, forming large, sunken, leathery, dark lesions. Managing early blight effectively requires planting resistant or tolerant cultivars when available. Drip irrigation is highly recommended over overhead sprinkling to minimize leaf wetness duration. Application of fungicides such as azoxystrobin or pyraclostrobin can provide excellent control if applied prior to widespread infection, following resistance management guidelines by rotating chemical classes.
+
+[2] Source: ICAR - ICAR Tomato Disease Management.pdf
+Early blight of tomato is caused by the fungus Alternaria solani. It is one of the most common and destructive diseases of tomatoes. Symptoms first appear on the older leaves as small, dark, necrotic lesions that enlarge and form concentric rings, resembling a target board. The tissue around the spots often turns yellow. As the disease progresses, the leaves may die and drop prematurely, exposing the fruit to sunscald. The pathogen survives in crop debris and weeds. Disease development is favored by warm temperatures and extended periods of leaf wetness from dew, rain, or overhead irrigation. Management relies on an integrated approach. Cultural practices include crop rotation with non-solanaceous crops, removing and destroying infected crop debris, and providing adequate spacing for air circulation. Fungicides play a critical role; preventative applications of protectant fungicides like chlorothalonil or copper-based products should begin when environmental conditions favor disease or at the first sign of symptoms.
+
+[3] Source: FAO - FAO Integrated Pest Management Guide.pdf
+Integrated Pest Management (IPM) for foliar fungal diseases emphasizes monitoring and forecasting. For Early Blight (Alternaria solani), farmers should monitor lower leaves for target-spot lesions. Action thresholds vary, but treatments are generally justified when lesions are actively spreading and weather forecasts predict continuous humidity. Organic management options include the use of Bacillus subtilis biofungicides and copper formulations, though their efficacy depends on early application and thorough canopy coverage. Strict sanitation, such as deep plowing of tomato residues, significantly reduces the primary inoculum for subsequent seasons.
+
+
+
+USER PROMPT: Treatment and management of Early Blight in Tomato
+==================================================
+
+==================================================
+RAW GEMINI RESPONSE
+==================================================
+{
+  "disease_overview": "Early blight of tomato is a highly common and destructive fungal disease caused by Alternaria solani.[1, 2] It affects the foliage, stems, and fruit of tomato plants, severely impacting plant vigor and crop yield if left unmanaged.[1, 2]",
+  "symptoms": "Initial symptoms appear on older lower leaves as small, dark necrotic spots that enlarge into distinct concentric rings, creating a target-board appearance surrounded by yellowing tissue.[2] As infection advances, leaves prematurely die and drop, leaving fruit vulnerable to sunscald.[2] Stem lesions appear dark, sunken, and with concentric rings.[1] Fruit infections typically develop at the stem end, forming large, sunken, leathery, dark lesions.[1]",
+  "causes": "The disease is caused by the fungal pathogen Alternaria solani, which overwinters and survives in crop debris and weeds.[1, 2] Development and spread are favored by warm temperatures and prolonged leaf wetness caused by rain, dew, or overhead irrigation practices.[2]",
+  "organic_treatment": "Organic management relies on early applications of biofungicides such as Bacillus subtilis and copper formulations.[2, 3] To achieve effective control, these treatments must be applied at the early stages of disease development and ensure thorough coverage of the plant canopy.[3]",
+  "chemical_treatment": "Chemical control is effective when protectant fungicides such as chlorothalonil or copper-based products are applied preventatively at the first sign of symptoms or when environmental conditions favor disease.[2] Additionally, application of fungicides such as azoxystrobin or pyraclostrobin provides excellent control if applied before widespread infection, provided chemical classes are rotated to adhere to resistance management guidelines.[1]",
+  "ipm": "Integrated Pest Management (IPM) incorporates regular field monitoring, forecasting, cultural modifications, and targeted sprays.[2, 3] Farmers should inspect lower foliage for target-spot lesions, justifying treatments when lesions actively spread during periods of continuous humidity.[3] IPM combines sanitation practices like deep plowing, crop rotation, and strategic application of organic or synthetic fungicides while managing fungicide resistance.[1, 2, 3]",
+  "prevention": "Preventative management includes planting resistant or tolerant tomato cultivars when available.[1] Cultural controls require practicing crop rotation with non-solanaceous crops, providing adequate plant spacing to enhance air circulation, and utilizing drip irrigation rather than overhead sprinkling to decrease leaf wetness duration.[1, 2] Sanitation measures such as removing and destroying infected plant debris, controlling weeds, and deep plowing tomato residues after harvest significantly reduce primary fungal inoculum.[2, 3]",
+  "farmer_advisory": "Regularly scout lower plant foliage for target-board lesions, especially during warm and humid weather conditions.[2, 3] Transition from overhead sprinklers to drip irrigation to avoid leaf wetness that promotes fungal infection.[1, 2] Practice strict field hygiene by destroying infected plant parts, plowing crop residues deep into the soil after harvest, and rotating out of solanaceous crops.[2, 3] If applying chemical controls, start preventative applications early, alternate fungicide classes such as azoxystrobin, pyraclostrobin, and chlorothalonil to manage resistance, and ensure full canopy coverage when utilizing biofungicides or copper products.[1, 2, 3]"
+}
+==================================================
+
+==================================================
+RETRIEVAL PIPELINE TRACE
+==================================================
+- Hybrid Search: Retrieved 3 initial chunks (K=20).
+- Re-ranking & Filtering: Selected 3 chunks (K=5, Threshold=0.2).
+
+==================================================
+FINAL SELECTED CHUNKS (EVIDENCE)
+==================================================
+Chunk 1:
+  Source: UC IPM - UC IPM Tomato Diseases.pdf
+  Score:  1.0
+  Text:   [1] Alternaria solani causes early blight in tomatoes. Lesions on stems and fruit may also occur. Stem lesions are dark, sunken, and often have concentric rings. Fruit infections typically occur at the stem end, forming large, sunken, leathery, dark lesions. Managing early blight effectively requires planting resistant or tolerant cultivars when available. Drip irrigation is highly recommended over overhead sprinkling to minimize leaf wetness duration. Application of fungicides such as azoxystrobin or pyraclostrobin can provide excellent control if applied prior to widespread infection, following resistance management guidelines by rotating chemical classes.
+
+Chunk 2:
+  Source: ICAR - ICAR Tomato Disease Management.pdf
+  Score:  1.0
+  Text:   [2] Early blight of tomato is caused by the fungus Alternaria solani. It is one of the most common and destructive diseases of tomatoes. Symptoms first appear on the older leaves as small, dark, necrotic lesions that enlarge and form concentric rings, resembling a target board. The tissue around the spots often turns yellow. As the disease progresses, the leaves may die and drop prematurely, exposing the fruit to sunscald. The pathogen survives in crop debris and weeds. Disease development is favored by warm temperatures and extended periods of leaf wetness from dew, rain, or overhead irrigation. Management relies on an integrated approach. Cultural practices include crop rotation with non-solanaceous crops, removing and destroying infected crop debris, and providing adequate spacing for air circulation. Fungicides play a critical role; preventative applications of protectant fungicides like chlorothalonil or copper-based products should begin when environmental conditions favor disease or at the first sign of symptoms.
+
+Chunk 3:
+  Source: FAO - FAO Integrated Pest Management Guide.pdf
+  Score:  1.0
+  Text:   [3] Integrated Pest Management (IPM) for foliar fungal diseases emphasizes monitoring and forecasting. For Early Blight (Alternaria solani), farmers should monitor lower leaves for target-spot lesions. Action thresholds vary, but treatments are generally justified when lesions are actively spreading and weather forecasts predict continuous humidity. Organic management options include the use of Bacillus subtilis biofungicides and copper formulations, though their efficacy depends on early application and thorough canopy coverage. Strict sanitation, such as deep plowing of tomato residues, significantly reduces the primary inoculum for subsequent seasons.
+
+==================================================
+PARSED RECOMMENDATION (RENDERED)
+==================================================
+Disease Overview:
+Early blight of tomato is a highly common and destructive fungal disease caused by Alternaria solani.[1, 2] It affects the foliage, stems, and fruit of tomato plants, severely impacting plant vigor and crop yield if left unmanaged.[1, 2]
+
+Symptoms:
+Initial symptoms appear on older lower leaves as small, dark necrotic spots that enlarge into distinct concentric rings, creating a target-board appearance surrounded by yellowing tissue.[2] As infection advances, leaves prematurely die and drop, leaving fruit vulnerable to sunscald.[2] Stem lesions appear dark, sunken, and with concentric rings.[1] Fruit infections typically develop at the stem end, forming large, sunken, leathery, dark lesions.[1]
+
+Treatment (Chemical):
+Chemical control is effective when protectant fungicides such as chlorothalonil or copper-based products are applied preventatively at the first sign of symptoms or when environmental conditions favor disease.[2] Additionally, application of fungicides such as azoxystrobin or pyraclostrobin provides excellent control if applied before widespread infection, provided chemical classes are rotated to adhere to resistance management guidelines.[1]
+
+Prevention:
+Preventative management includes planting resistant or tolerant tomato cultivars when available.[1] Cultural controls require practicing crop rotation with non-solanaceous crops, providing adequate plant spacing to enhance air circulation, and utilizing drip irrigation rather than overhead sprinkling to decrease leaf wetness duration.[1, 2] Sanitation measures such as removing and destroying infected plant debris, controlling weeds, and deep plowing tomato residues after harvest significantly reduce primary fungal inoculum.[2, 3]
+

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}About - Crop Disease Detection{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center mb-5 mt-5">
+        <h2 class="display-lg fw-bold text-ink mb-3" style="letter-spacing: -1px;">About the Project</h2>
+        <p class="text-steel">Final Year Major Project: Crop Disease Detection using Explainable AI</p>
+    </div>
+</div>
+
+<div class="row justify-content-center mb-5">
+    <div class="col-md-8">
+        <div class="accordion" id="aboutAccordion">
+            <div class="accordion-item shadow-none card-base mb-3 border-0">
+                <h2 class="accordion-header">
+                    <button class="accordion-button rounded" type="button" data-bs-toggle="collapse" data-bs-target="#modelInfo" aria-expanded="true">
+                        <i class="bi bi-cpu me-2 text-primary"></i> Model Information
+                    </button>
+                </h2>
+                <div id="modelInfo" class="accordion-collapse collapse show" data-bs-parent="#aboutAccordion">
+                    <div class="accordion-body bg-surface-soft text-steel small">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><strong class="text-ink">Architecture:</strong> EfficientNetB0</li>
+                            <li class="mb-2"><strong class="text-ink">Framework:</strong> TensorFlow & Keras</li>
+                            <li class="mb-2"><strong class="text-ink">Methodology:</strong> Transfer Learning</li>
+                            <li class="mb-2"><strong class="text-ink">Classes Supported:</strong> 44 distinct crop/disease combinations</li>
+                            <li class="mb-2"><strong class="text-ink">Explainable AI:</strong> Grad-CAM for visualizing CNN feature activations</li>
+                            <li class="mb-0"><strong class="text-ink">Test Accuracy:</strong> 96.5%</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment variables
+.env
+.env.local
+
+# Database
+*.db
+*.sqlite3
+
+# Uploads and User Data
+static/uploads/*
+!static/uploads/.gitkeep
+static/heatmaps/*
+!static/heatmaps/.gitkeep
+
+# Ignore large ML Models if hosting elsewhere, 
+# but for this project we might want to keep the metadata.
+# models/*.keras
+
+# IDE / OS specific files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Datasets and Large Folders
+dataset/
+Data_set/
+data/ake_chroma_db/
+image data/
+models/
