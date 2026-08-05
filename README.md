@@ -1,29 +1,48 @@
-# 🌱 Crop Disease Detection using Explainable AI
+# 🌱 Agricora AI: Explainable RAG System for Crop Disease Detection
 
-An end-to-end Machine Learning web application that diagnoses crop diseases from leaf images and provides explainable results using Grad-CAM. Built with Flask, TensorFlow, and Bootstrap 5.
+Agricora AI is an advanced, end-to-end Machine Learning web application designed to diagnose crop diseases from leaf images with unparalleled accuracy and transparency. 
 
-## ✨ Features
+What sets Agricora AI apart from traditional prediction models is its dual-engine architecture:
+1. **Explainable AI (XAI)**: Uses Grad-CAM to visually explain the CNN's predictions by generating heatmaps over the infected regions of the leaf.
+2. **Retrieval-Augmented Generation (RAG)**: Integrates a highly accurate, domain-specific Agricultural Knowledge Engine (AKE) built on ChromaDB. When a disease is detected, the system retrieves peer-reviewed PDF documents (from UC IPM, Cornell, Penn State, etc.), re-ranks them using cross-encoders, and uses a Large Language Model to synthesize authoritative, localized treatment protocols.
 
-- **Accurate Diagnosis**: Uses a fine-tuned EfficientNetB0 model trained on 50,000+ images across 29 distinct crop-disease classes.
-- **Explainable AI (Grad-CAM)**: Visualizes the regions of the leaf that the model focused on when making its prediction, building trust and transparency.
-- **Comprehensive Disease Database**: Provides detailed information on symptoms, causes, organic treatments, chemical treatments, and prevention techniques.
-- **Analytics Dashboard**: Real-time insights into prediction history, crop health ratios, and most frequently detected diseases.
-- **PDF Report Generation**: Instantly export diagnosis results to a beautifully formatted PDF.
-- **Dark Mode Support**: Seamless toggle between light and dark modes for better accessibility.
+## ✨ Key Features
 
-## 🛠️ Tech Stack
+- **High-Accuracy CNN Diagnosis**: Powered by a custom-trained Convolutional Neural Network capable of identifying dozens of distinct crop-disease pairs.
+- **Visual Transparency (Grad-CAM)**: Generates real-time heatmaps indicating exactly *where* the model detected the disease symptoms on the uploaded leaf, building trust with farmers and agricultural experts.
+- **Authentic Knowledge Retrieval (RAG)**: Automatically searches an embedded vector database of authentic agricultural extension PDFs to find exact treatments for the diagnosed crop and disease.
+- **Cross-Encoder Re-Ranking**: Uses `cross-encoder/ms-marco-MiniLM-L-6-v2` to intelligently re-rank the retrieved PDF chunks, ensuring only the most relevant paragraphs are passed to the LLM.
+- **LLM Consensus Engine**: Synthesizes the retrieved chunks into actionable Organic, Chemical, and Integrated Pest Management (IPM) strategies, fully backed by citations.
+- **Analytics Dashboard**: A real-time data visualization dashboard tracking diagnosis history, crop health ratios, and frequent diseases.
+- **Export to PDF**: Instantly generate and download beautifully formatted medical-style reports for the diagnosed crop.
 
-- **Backend**: Python, Flask, SQLite3
-- **Machine Learning**: TensorFlow, Keras, OpenCV (for Grad-CAM)
-- **Frontend**: HTML5, Vanilla CSS, Bootstrap 5, Chart.js, HTML2PDF.js
-- **Hardware Acceleration**: Apple Metal API (`tensorflow-metal`) for M-series Mac GPUs.
+## 🏗️ System Architecture
 
-## 🚀 Installation
+1. **Frontend**: HTML5, Vanilla CSS, Bootstrap 5, Chart.js.
+2. **Backend**: Python, Flask, SQLite3 for historical data tracking.
+3. **Computer Vision**: TensorFlow / Keras for the CNN, OpenCV for Grad-CAM overlay processing.
+4. **Knowledge Engine (RAG)**: 
+   - **Vector Store**: ChromaDB
+   - **Embeddings**: `all-MiniLM-L6-v2`
+   - **Re-Ranker**: `cross-encoder/ms-marco-MiniLM-L-6-v2`
+   - **LLM**: Gemini-1.5-Pro (via Google Generative AI)
+
+## 📸 Application Screenshots
+
+*(Paste your UI screenshots here - e.g., Homepage, Diagnosis Result, Dashboard)*
+
+## 📊 Model Performance
+
+*(Paste your Confusion Matrix here)*
+
+*(Paste your Training and Validation Curves here)*
+
+## 🚀 Installation & Setup
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/crop-disease-detection.git
-   cd crop-disease-detection
+   git clone https://github.com/im-avaneesh/agricora-explainable-rag-ai.git
+   cd agricora-explainable-rag-ai
    ```
 
 2. **Set up a virtual environment**
@@ -37,48 +56,14 @@ An end-to-end Machine Learning web application that diagnoses crop diseases from
    pip install -r requirements.txt
    ```
 
-4. **Set up environment variables**
+4. **Environment Configuration**
    ```bash
    cp .env.example .env
-   # Edit .env with your specific configurations
+   # Open .env and add your GEMINI_API_KEY for the LLM to function
    ```
 
-5. **Run the application**
+5. **Start the server**
    ```bash
    python app.py
    ```
-   The application will be available at `http://127.0.0.1:5000/`.
-
-## 📁 Project Structure
-
-```
-crop-disease-detection/
-├── app.py                      # Application entry point
-├── config.py                   # Application configuration
-├── requirements.txt            # Python dependencies
-├── models/                     # ML models, history, and database
-│   ├── trained_model.keras     # Trained EfficientNetB0 model
-│   ├── class_indices.json      # Mapping from model output to disease names
-│   ├── predictor.py            # Inference logic
-│   └── gradcam.py              # Grad-CAM heatmap generation
-├── routes/                     # Flask Blueprints for different app sections
-│   ├── home.py                 # Landing page
-│   ├── diagnose.py             # Image upload and prediction workflow
-│   ├── dashboard.py            # Analytics dashboard
-│   └── history.py              # Prediction history
-├── services/                   # Business logic and external integrations
-│   ├── prediction_service.py   # Singleton service for model inference
-│   └── database_service.py     # SQLite database connection and initialization
-├── static/                     # CSS, JS, and uploaded/generated images
-├── templates/                  # Jinja2 HTML templates
-└── data/                       # Static knowledge base
-    └── disease_info.json       # Comprehensive database of treatments
-```
-
-## 📸 Screenshots
-
-*(Add your screenshots here)*
-
-## 📄 License
-
-This project is licensed under the MIT License.
+   The application will be running locally at `http://127.0.0.1:5000/`.
