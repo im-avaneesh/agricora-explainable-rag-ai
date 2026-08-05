@@ -43,3 +43,7 @@ Data_set/
 data/ake_chroma_db/
 image data/
 models/
+
+# Machine Learning
+.keras/
+
