@@ -39,7 +39,7 @@ class HybridRetriever:
                     if crop_key.lower() in raw_lower:
                         return crop_key.title()
                     for alias in crop_data.get('aliases', []):
-                        if alias.lower() in raw_lower or raw_lower in alias.lower():
+                        if alias.lower() in raw_lower:
                             return crop_key.title()
                             
         # Hardcoded fallback mappings based on ChromaDB indexing
