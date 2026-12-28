@@ -28,3 +28,10 @@ def is_readable(text):
     """Reject tables of contents and pages in fonts that extract as garbage."""
     letters = sum(c.isascii() and c.isalpha() for c in text)
     return letters / max(len(text), 1) > 0.55
+
+
+def is_bibliography(text):
+    """Reference lists repeat the disease name but contain no guidance."""
+    years = len(re.findall(r"\b(?:19|20)\d\d\b", text))
+    markers = len(re.findall(r"\bdoi\b|et al\.|\b\d+\s*\(\d+\)\s*:|\bJ\.? |Journal|\d+[–-]\d+\.", text))
+    return years >= 4 and markers >= 4
