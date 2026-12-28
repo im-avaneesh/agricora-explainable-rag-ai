@@ -106,13 +106,12 @@ class Retriever:
             chunks.sort(key=lambda c: -c["score"])
             if min_score is not None:
                 chunks = [c for c in chunks if c["score"] >= min_score]
-        kept, seen = [], collections.Counter()
+        # Prefer variety: passages over the per-document limit only fill places left empty.
+        first, rest, seen = [], [], collections.Counter()
         for chunk in chunks:
-            if per_document and seen[chunk["file"]] >= per_document:
-                continue
             seen[chunk["file"]] += 1
-            kept.append(chunk)
-        return kept[:k]
+            (rest if per_document and seen[chunk["file"]] > per_document else first).append(chunk)
+        return (first + rest)[:k]
 
 
 def _identity():

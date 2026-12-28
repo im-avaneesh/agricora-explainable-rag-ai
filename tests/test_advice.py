@@ -134,7 +134,7 @@ def test_bm25_prefers_the_matching_text():
 
 def test_labels():
     assert labels.crop_key("cherry (including sour)") == "cherry" and labels.crop_key("pepper, bell") == "pepper"
-    assert "green mite" in labels.search_query("Cassava", "Green Mottle (CGM)")
+    assert "green mite" in labels.search_queries("Cassava", "Green Mottle (CGM)")[0]
 
 
 @pytest.mark.parametrize("disease,text,expected", [
@@ -153,7 +153,7 @@ def test_every_disease_class_matches_its_own_search_query():
     for label in class_names():
         crop, disease = label.split("___")
         if not labels.is_healthy(disease):
-            assert labels.names_disease(disease, labels.search_query(crop, disease)), label
+            assert all(labels.names_disease(disease, q) for q in labels.search_queries(crop, disease)), label
 
 
 def test_engine_passes_the_disease_rule_to_retrieval(evidence, history):
