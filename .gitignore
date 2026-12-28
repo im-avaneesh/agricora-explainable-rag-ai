@@ -21,7 +21,7 @@ static/uploads/*
 static/heatmaps/*
 !static/heatmaps/.gitkeep
 
-# Datasets, models and indexes are too large for git. README.md explains how to get them.
+# Datasets, training runs and indexes are too large for git. The final model is tracked.
 /image data/
 /dataset/
 /Data_set/
@@ -29,6 +29,7 @@ static/heatmaps/*
 /models/*
 !/models/v2/
 /models/v2/*
+!/models/v2/model.keras
 !/models/v2/classes.json
 !/models/v2/calibration.json
 /data/ake_chroma_db/
