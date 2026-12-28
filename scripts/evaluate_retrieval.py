@@ -6,6 +6,7 @@ A result counts as correct when it comes from a page listed in gold_pages.
 Questions without gold pages have no answer in the library.
 """
 import argparse
+import collections
 import csv
 import json
 import statistics
@@ -13,10 +14,9 @@ import time
 
 import numpy as np
 
-from ml.data import class_names
-from ml.data import write_json
+from ml.data import class_names, write_json
 from services import labels
-from services.advice.engine import MIN_SCORE, POOL
+from services.advice.engine import PASSAGES, POOL, find_evidence
 from services.advice.retriever import Retriever
 
 METHODS = {
@@ -65,6 +65,31 @@ def evaluate(retriever, questions, method, rerank, crop_filter=True):
             "missed_questions": [int(q["id"]) for q, h in zip(questions, hits) if not h]}
 
 
+def app_evidence(retriever, questions):
+    """What the app itself retrieves per disease, compared with the same search without the name rule."""
+    gold = collections.defaultdict(list)
+    for q in questions:
+        gold[q["label"]].append(q["gold"])
+    out = {"passages": 0, "passages_without_rule": 0, "without_rule_naming_disease": 0,
+           "diseases_answering_every_question": 0, "diseases_with_questions": len(gold), "per_disease": {}}
+    for label in class_names():
+        crop, disease = label.split("___")
+        if labels.is_healthy(disease):
+            continue
+        found = find_evidence(retriever, crop, disease)
+        plain = [c for query in labels.search_queries(crop, disease)
+                 for c in retriever.search(query, crop=labels.crop_key(crop), k=PASSAGES // 2, pool=POOL)]
+        named = sum(labels.names_disease(disease, c["text"]) for c in plain)
+        out["passages"] += len(found)
+        out["passages_without_rule"] += len(plain)
+        out["without_rule_naming_disease"] += named
+        answered = [bool(set(pages(found)) & pages_) for pages_ in gold.get(label, [])]
+        out["diseases_answering_every_question"] += bool(answered) and all(answered)
+        out["per_disease"][label] = {"passages": len(found), "questions_answered": f"{sum(answered)}/{len(answered)}",
+                                     "without_rule_naming_disease": f"{named}/{len(plain)}"}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--index", default="data/knowledge_index_v2")
@@ -94,22 +119,9 @@ def main():
     report["best_scores"] = {"unanswerable": {q["id"]: best(q) for q in unanswerable},
                              "lowest_answerable": sorted(best(q) for q in answerable)[:8]}
 
-    # The queries the app really sends, with and without the disease-name rule.
-    report["app_queries"] = {}
-    for label in class_names():
-        crop, disease = label.split("___")
-        if labels.is_healthy(disease):
-            continue
-        args_ = dict(query=labels.search_query(crop, disease), crop=labels.crop_key(crop), min_score=MIN_SCORE, pool=POOL)
-
-        def named(chunks):
-            return sum(labels.names_disease(disease, c["text"]) for c in chunks)
-        before = retriever.search(**args_)
-        after = retriever.search(**args_, accept=lambda text: labels.names_disease(disease, text))
-        report["app_queries"][label] = {"without_rule": len(before), "without_rule_naming_disease": named(before),
-                                        "with_rule": len(after)}
+    report["app_evidence"] = app_evidence(retriever, answerable)
     write_json(args.out, report)
-    print(json.dumps({k: report[k] for k in ("best_scores", "app_queries")}, indent=1))
+    print(json.dumps({k: report[k] for k in ("best_scores", "app_evidence")}, indent=1))
 
 
 if __name__ == "__main__":

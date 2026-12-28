@@ -1,5 +1,6 @@
 """Retrieve passages, generate cited advice, check it, and cache it."""
 import hashlib
+import itertools
 import json
 import logging
 
@@ -8,8 +9,25 @@ from services.advice import checks, llm
 from services.advice.retriever import Retriever, timed
 
 log = logging.getLogger(__name__)
-MIN_SCORE = 0.3
+MIN_SCORE = 0.05    # drops clear mismatches only. It cannot detect a missing disease, see find_evidence.
 POOL = 40
+PASSAGES = 6
+
+
+def find_evidence(retriever, crop, disease):
+    """Best passages for symptoms and for treatment, taken in turn.
+
+    Each passage must name the disease. Re-ranker scores alone cannot tell that a
+    disease is missing: they gave unrelated grape passages 0.87 for a disease the library lacks.
+    """
+    lists = [retriever.search(query, crop=labels.crop_key(crop), k=PASSAGES, pool=POOL, min_score=MIN_SCORE,
+                              accept=lambda text: labels.names_disease(disease, text))
+             for query in labels.search_queries(crop, disease)]
+    merged = {}
+    for pair in itertools.zip_longest(*lists):
+        for chunk in filter(None, pair):
+            merged.setdefault((chunk["title"], chunk["page"], chunk["text"]), chunk)
+    return list(merged.values())[:PASSAGES]
 
 
 class AdviceEngine:
@@ -25,9 +43,7 @@ class AdviceEngine:
         self.retriever, self.provider, self.history = retriever, provider, history
 
     def advise(self, crop, disease):
-        query = labels.search_query(crop, disease)
-        found, retrieval_ms = timed(self.retriever.search, query, crop=labels.crop_key(crop), min_score=MIN_SCORE, pool=POOL,
-                                    accept=lambda text: labels.names_disease(disease, text))
+        found, retrieval_ms = timed(find_evidence, self.retriever, crop, disease)
         evidence = [{k: c[k] for k in ("title", "publisher", "year", "page", "source_url", "text", "score")} for c in found]
         result = {
             "status": "ok", "sections": {}, "evidence": evidence, "removed": [], "cached": False,

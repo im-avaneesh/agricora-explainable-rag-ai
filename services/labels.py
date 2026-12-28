@@ -79,5 +79,7 @@ def is_healthy(disease):
     return disease.lower() == "healthy"
 
 
-def search_query(crop, disease):
-    return f"{_SEARCH.get(disease, disease)} symptoms, management and control in {crop_key(crop)}"
+def search_queries(crop, disease):
+    """One query for symptoms and one for treatment, so neither crowds out the other."""
+    name, crop = _SEARCH.get(disease, disease), crop_key(crop)
+    return [f"{name} symptoms and causes in {crop}", f"{name} control and management in {crop}"]

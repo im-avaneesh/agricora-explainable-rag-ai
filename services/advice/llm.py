@@ -35,9 +35,12 @@ def build_prompt(crop, disease, evidence):
 class Gemini:
     def __init__(self, model, api_key):
         from google import genai
+        from google.genai import types
         self.name = f"Gemini ({model})"
         self._model = model
-        self._client = genai.Client(api_key=api_key, http_options={"timeout": 60000})
+        # Retries only temporary errors, such as "model overloaded" or a rate limit.
+        self._client = genai.Client(api_key=api_key, http_options=types.HttpOptions(
+            timeout=60000, retry_options=types.HttpRetryOptions(attempts=3)))
 
     def generate(self, prompt):
         response = self._client.models.generate_content(
