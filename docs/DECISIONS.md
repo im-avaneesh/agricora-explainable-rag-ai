@@ -36,6 +36,13 @@ Embeddings alone missed some photos of one leaf that scored only 0.85. Camera fi
 The run is chosen by macro F1 on the validation split, because accuracy hides weak small classes.
 The test split is used once, after every choice is final.
 
+**Result (measured).** `unfreeze` won with a validation macro F1 of 0.919, against 0.900 for the baseline. Augmentation
+alone made it slightly worse. On the test split it scored 95.2% accuracy and 0.927 macro F1, but only 72.8% on
+cassava field photos and 69.8% on rice.
+
+The interval for macro F1 was corrected once after the test run, because it counted classes missing from a resample as
+zero. The model, threshold and scores did not change.
+
 **Cost.** Each setting was trained once with one seed, so small differences between runs may be chance.
 
 ## 4. The app may answer "uncertain"
@@ -44,6 +51,9 @@ The test split is used once, after every choice is final.
 
 **Choice.** Temperature scaling makes the confidence match the real accuracy. Below a threshold chosen on
 validation data, the app asks for a new photo and shows no advice.
+
+**Result (measured).** Temperature 1.34, threshold 56%. On the test split the app answers 96.2% of images and is right on
+97.1% of those. The images it calls uncertain would have been right only 47% of the time.
 
 **Cost.** Some correct predictions are withheld. The threshold also does not reliably detect plants or objects
 outside the 44 classes, because it was tuned only on known classes.
@@ -72,6 +82,8 @@ were not compared on the question set, so the reason is the token limit and not 
 **Problem (measured).** A search for tomato early blight mostly returned *late* blight pages, which need different
 treatment. A score cutoff does not fix this: one question with no answer in the library scored 0.87, while an
 answerable one scored 0.37.
+
+Without the rule below, 42 of 198 passages did not name the disease.
 
 **Choice.** A passage is used only if it contains the disease's name or its pathogen
 (`names_disease` in [`services/labels.py`](../services/labels.py)). **Cost.** Useful passages that do not repeat the name are lost, and the patterns
