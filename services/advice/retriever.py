@@ -83,11 +83,12 @@ class Retriever:
         return [c["id"] for c in ranked if not crop or c["crop"] == crop][:k]
 
     def search(self, query, crop=None, k=5, method="hybrid", rerank=True, pool=20, per_document=2,
-               min_score=None):
+               min_score=None, accept=None):
         """Return up to k chunks, best first, each with a score.
 
         method: vector, bm25, or hybrid (reciprocal rank fusion of both).
         min_score drops weak passages. It only applies to re-ranked scores.
+        accept(text) returns False for passages that must not be used.
         """
         if method == "hybrid":
             fused = collections.Counter()
@@ -97,7 +98,7 @@ class Retriever:
             ids = [i for i, _ in fused.most_common(pool)]
         else:
             ids = getattr(self, method)(query, crop, pool)
-        chunks = [dict(self.by_id[i], score=None) for i in ids]
+        chunks = [dict(self.by_id[i], score=None) for i in ids if not accept or accept(self.by_id[i]["text"])]
         if rerank and chunks:
             raw = self.reranker.predict([(query, c["text"]) for c in chunks], activation_fn=_identity())
             for chunk, score in zip(chunks, raw):
