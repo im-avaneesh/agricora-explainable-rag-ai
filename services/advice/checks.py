@@ -3,7 +3,8 @@ import re
 
 _UNIT = (r"(?:%|percent|ppm|(?:fl\.?\s*)?oz|ounces?|lbs?|pounds?|mg|kg|g|grams?|ml|litres?|liters?|l|pints?|pt|"
          r"quarts?|qt|gal(?:lons?)?|cc|tsp|tbsp|teaspoons?|tablespoons?|hours?|hrs?|days?|weeks?)\b|%")
-_NUMBER = r"\d+(?:[.,/]\d+)*"
+_WORDS = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+_NUMBER = r"(?:\d+(?:[.,/]\d+)*|\b(?:" + "|".join(_WORDS) + r")\b)"
 _AMOUNT = re.compile(rf"({_NUMBER})(?:\s*(?:-|–|—|to|and|or)\s*({_NUMBER}))?\s*({_UNIT})", re.I)
 _ALIASES = {"percent": "%", "ounce": "oz", "pound": "lb", "gram": "g", "litre": "l", "liter": "l", "pint": "pt",
             "quart": "qt", "gallon": "gal", "teaspoon": "tsp", "tablespoon": "tbsp", "hr": "hour"}
@@ -24,6 +25,8 @@ def amounts(text):
         unit = unit if len(unit) <= 2 else unit.rstrip("s")
         unit = "lb" if unit == "lbs" else unit
         for number in filter(None, (first, second)):
+            number = number.lower()
+            number = str(_WORDS.index(number) + 1) if number in _WORDS else number
             found.add((number, _ALIASES.get(unit, unit)))
     return found
 
@@ -33,8 +36,9 @@ def check_claim(claim, evidence, similarity=None):
     if not isinstance(claim, dict) or not str(claim.get("text", "")).strip():
         return None, "malformed"
     text = " ".join(re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", "", str(claim["text"])).split())
-    cited = claim.get("citations") or []
-    cited = [c for c in dict.fromkeys(cited) if isinstance(c, int) and 1 <= c <= len(evidence)]
+    cited = claim.get("citations")
+    cited = [c for c in cited if type(c) is int and 1 <= c <= len(evidence)] if isinstance(cited, list) else []
+    cited = list(dict.fromkeys(cited))
     if not cited:
         return None, "no valid citation"
     passages = [evidence[c - 1]["text"] for c in cited]

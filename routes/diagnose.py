@@ -32,13 +32,19 @@ def diagnose():
         flash("Use a PNG or JPG image.", "warning")
         return redirect(request.url)
 
+    try:
+        predictor = get_predictor(config["MODEL_DIR"])
+    except FileNotFoundError as error:
+        log.error("%s", error)
+        flash("The trained model is not installed. See the README.", "danger")
+        return redirect(request.url)
+
     name = f"{uuid.uuid4().hex}.{extension}"
     path = os.path.join(config["UPLOAD_FOLDER"], name)
     upload.save(path)
-    predictor = get_predictor(config["MODEL_DIR"])
     try:
         pixels = predictor.load_image(path)
-    except (OSError, ValueError):
+    except ValueError:
         os.remove(path)
         flash("That file could not be read as an image.", "danger")
         return redirect(request.url)

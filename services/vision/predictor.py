@@ -10,6 +10,9 @@ from ml.calibration import apply_temperature
 from ml.data import resize
 
 
+MAX_PIXELS = 50_000_000    # a small file can unpack into an image that fills the memory
+
+
 class Predictor:
     """Expects model.keras, classes.json and calibration.json in model_dir."""
 
@@ -30,15 +33,23 @@ class Predictor:
 
     @staticmethod
     def load_image(path):
-        """Upright RGB pixels. Phones store rotation in EXIF, which Keras would ignore."""
-        with Image.open(path) as image:
-            return np.asarray(ImageOps.exif_transpose(image).convert("RGB"))
+        """Upright RGB pixels. Phones store rotation in EXIF, which Keras would ignore.
+
+        Raises ValueError for anything that is not a readable image of a sensible size.
+        """
+        try:
+            with Image.open(path) as image:
+                if image.width * image.height > MAX_PIXELS:
+                    raise ValueError("The image has too many pixels")
+                return np.asarray(ImageOps.exif_transpose(image).convert("RGB"))
+        except (OSError, SyntaxError, Image.DecompressionBombError) as error:
+            raise ValueError("Not a readable image") from error
 
     def preprocess(self, path):
         return resize(self.load_image(path)).numpy()[None]
 
     def predict(self, path):
-        probs = apply_temperature(self.model.predict(self.preprocess(path), verbose=0), self.temperature)[0]
+        probs = apply_temperature(self.model(self.preprocess(path), training=False).numpy(), self.temperature)[0]
         order = np.argsort(probs)[::-1][:3]
         top = [self._describe(int(i), float(probs[i])) for i in order]
         return {**top[0], "top_3": top, "uncertain": top[0]["confidence"] < self.threshold}

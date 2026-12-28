@@ -1,21 +1,19 @@
 """Web tests with a stub classifier, so they need no trained model, index or network."""
 import io
 
-import numpy as np
 import pytest
 from PIL import Image
 
 from app import create_app
 from config import Config
 from services.history import History
+from services.vision.predictor import Predictor
 
 
 class StubPredictor:
     uncertain, disease = False, "late blight"
 
-    def load_image(self, path):
-        with Image.open(path) as image:
-            return np.asarray(image.convert("RGB"))
+    load_image = staticmethod(Predictor.load_image)
 
     def predict(self, _path):
         top = {"index": 0, "class_name": f"tomato___{self.disease}", "crop": "tomato", "disease": self.disease,
@@ -94,6 +92,26 @@ def test_bad_uploads_are_refused(web):
     assert "PNG or JPG" in web.send(b"x", "leaf.exe").get_data(as_text=True)
     assert "Choose an image" in web.post("/diagnose", follow_redirects=True).get_data(as_text=True)
     assert web.history.stats()["total"] == 0
+
+
+def test_missing_model_is_explained(web, monkeypatch):
+    def missing(_dir):
+        raise FileNotFoundError("no model")
+    monkeypatch.setattr("routes.diagnose.get_predictor", missing)
+    assert "model is not installed" in web.send().get_data(as_text=True)
+
+
+def test_missing_index_still_gives_the_prediction(web, monkeypatch):
+    def missing(_config, _history):
+        raise FileNotFoundError("no index")
+    monkeypatch.setattr("routes.diagnose.get_engine", missing)
+    page = web.send().get_data(as_text=True)
+    assert "Late blight" in page and "library is not installed" in page
+
+
+def test_oversized_upload_and_unknown_page(web):
+    assert "too large" in web.send(b"0" * (17 * 1024 * 1024)).get_data(as_text=True)
+    assert web.get("/nowhere").status_code == 404
 
 
 def test_secret_key_is_required():

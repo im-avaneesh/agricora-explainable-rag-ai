@@ -23,7 +23,7 @@ class Config:
 
     MODEL_DIR = _path("MODEL_DIR", "models/v2")
     INDEX_DIR = _path("INDEX_DIR", "data/knowledge_index_v2")
-    HISTORY_DB = _path("HISTORY_DB", "data/history.db")
+    HISTORY_DB = _path("HISTORY_DB", "data/history_v2.db")
 
     UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "uploads")
     HEATMAP_FOLDER = os.path.join(BASE_DIR, "static", "heatmaps")

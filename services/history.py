@@ -1,4 +1,4 @@
-"""SQLite storage for past diagnoses and cached advice. Reads the schema of older versions."""
+"""SQLite storage for past diagnoses and cached advice."""
 import json
 import os
 import sqlite3
