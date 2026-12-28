@@ -8,7 +8,8 @@ from services.advice import checks, llm
 from services.advice.retriever import Retriever, timed
 
 log = logging.getLogger(__name__)
-MIN_SCORE = 0.2
+MIN_SCORE = 0.3
+POOL = 40
 
 
 class AdviceEngine:
@@ -25,7 +26,8 @@ class AdviceEngine:
 
     def advise(self, crop, disease):
         query = labels.search_query(crop, disease)
-        found, retrieval_ms = timed(self.retriever.search, query, crop=labels.crop_key(crop), min_score=MIN_SCORE)
+        found, retrieval_ms = timed(self.retriever.search, query, crop=labels.crop_key(crop), min_score=MIN_SCORE, pool=POOL,
+                                    accept=lambda text: labels.names_disease(disease, text))
         evidence = [{k: c[k] for k in ("title", "publisher", "year", "page", "source_url", "text", "score")} for c in found]
         result = {
             "status": "ok", "sections": {}, "evidence": evidence, "removed": [], "cached": False,

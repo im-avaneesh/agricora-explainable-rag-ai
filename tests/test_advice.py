@@ -135,3 +135,30 @@ def test_bm25_prefers_the_matching_text():
 def test_labels():
     assert labels.crop_key("cherry (including sour)") == "cherry" and labels.crop_key("pepper, bell") == "pepper"
     assert "green mite" in labels.search_query("Cassava", "Green Mottle (CGM)")
+
+
+@pytest.mark.parametrize("disease,text,expected", [
+    ("early blight", "Late blight is caused by Phytophthora infestans.", False),
+    ("early blight", "Early blight is caused by Alternaria solani.", True),
+    ("esca (black measles)", "Prune vines and escape frost damage.", False),
+    ("target spot", "Brown target spots followed by blighting.", False),
+    ("BrownSpot", "Brown leaf spot of rice", True),
+])
+def test_passage_must_name_the_disease(disease, text, expected):
+    assert labels.names_disease(disease, text) is expected
+
+
+def test_every_disease_class_matches_its_own_search_query():
+    from ml.data import class_names
+    for label in class_names():
+        crop, disease = label.split("___")
+        if not labels.is_healthy(disease):
+            assert labels.names_disease(disease, labels.search_query(crop, disease)), label
+
+
+def test_engine_passes_the_disease_rule_to_retrieval(evidence, history):
+    class Recorder(FakeRetriever):
+        def search(self, *args, accept=None, **kwargs):
+            return [e for e in self.evidence if accept(e["text"])]
+    result = AdviceEngine(Recorder(evidence), None, history).advise("tomato", "early blight")
+    assert [e["title"] for e in result["evidence"]] == ["Guide A"]
