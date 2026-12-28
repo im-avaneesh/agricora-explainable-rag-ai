@@ -1,0 +1,254 @@
+{
+  "seed": 42,
+  "files": 53303,
+  "unique_images": 39114,
+  "exact_duplicates_removed": 14189,
+  "rules": {
+    "cos_duplicate": 0.95,
+    "hash_bits": 2,
+    "series_gap": 5,
+    "cos_series": 0.8
+  },
+  "links": {
+    "embedding": 2646,
+    "perceptual_hash": 509,
+    "camera_series": 47001
+  },
+  "groups": 13981,
+  "images_sharing_a_group": 29836,
+  "largest_groups": [
+    669,
+    406,
+    299,
+    266,
+    198
+  ],
+  "groups_with_mixed_labels": 51,
+  "split_sizes": {
+    "train": 27512,
+    "validation": 5813,
+    "test": 5789
+  },
+  "per_class": {
+    "Cassava___Bacterial Blight (CBB)": {
+      "train": 328,
+      "validation": 70,
+      "test": 70
+    },
+    "Cassava___Brown Streak Disease (CBSD)": {
+      "train": 392,
+      "validation": 83,
+      "test": 83
+    },
+    "Cassava___Green Mottle (CGM)": {
+      "train": 331,
+      "validation": 70,
+      "test": 70
+    },
+    "Cassava___Healthy": {
+      "train": 473,
+      "validation": 100,
+      "test": 100
+    },
+    "Cassava___Mosaic Disease (CMD)": {
+      "train": 300,
+      "validation": 63,
+      "test": 63
+    },
+    "Rice___BrownSpot": {
+      "train": 272,
+      "validation": 52,
+      "test": 53
+    },
+    "Rice___Healthy": {
+      "train": 762,
+      "validation": 152,
+      "test": 158
+    },
+    "Rice___Hispa": {
+      "train": 277,
+      "validation": 68,
+      "test": 63
+    },
+    "Rice___LeafBlast": {
+      "train": 386,
+      "validation": 89,
+      "test": 87
+    },
+    "apple___apple scab": {
+      "train": 318,
+      "validation": 68,
+      "test": 68
+    },
+    "apple___black rot": {
+      "train": 314,
+      "validation": 67,
+      "test": 67
+    },
+    "apple___cedar apple rust": {
+      "train": 141,
+      "validation": 29,
+      "test": 29
+    },
+    "apple___healthy": {
+      "train": 827,
+      "validation": 177,
+      "test": 177
+    },
+    "cherry (including sour)___healthy": {
+      "train": 489,
+      "validation": 67,
+      "test": 60
+    },
+    "cherry (including sour)___powdery mildew": {
+      "train": 532,
+      "validation": 113,
+      "test": 113
+    },
+    "corn (maize)___cercospora leaf spot gray leaf spot": {
+      "train": 260,
+      "validation": 55,
+      "test": 55
+    },
+    "corn (maize)___common rust": {
+      "train": 603,
+      "validation": 128,
+      "test": 128
+    },
+    "corn (maize)___healthy": {
+      "train": 587,
+      "validation": 125,
+      "test": 125
+    },
+    "corn (maize)___northern leaf blight": {
+      "train": 498,
+      "validation": 106,
+      "test": 106
+    },
+    "grape___black rot": {
+      "train": 596,
+      "validation": 127,
+      "test": 127
+    },
+    "grape___esca (black measles)": {
+      "train": 698,
+      "validation": 149,
+      "test": 149
+    },
+    "grape___healthy": {
+      "train": 242,
+      "validation": 37,
+      "test": 26
+    },
+    "grape___leaf blight (isariopsis leaf spot)": {
+      "train": 544,
+      "validation": 116,
+      "test": 116
+    },
+    "orange___haunglongbing (citrus greening)": {
+      "train": 2778,
+      "validation": 594,
+      "test": 594
+    },
+    "peach___bacterial spot": {
+      "train": 1159,
+      "validation": 248,
+      "test": 248
+    },
+    "peach___healthy": {
+      "train": 182,
+      "validation": 39,
+      "test": 39
+    },
+    "pepper, bell___bacterial spot": {
+      "train": 505,
+      "validation": 107,
+      "test": 107
+    },
+    "pepper, bell___healthy": {
+      "train": 747,
+      "validation": 159,
+      "test": 159
+    },
+    "potato___early blight": {
+      "train": 504,
+      "validation": 108,
+      "test": 108
+    },
+    "potato___healthy": {
+      "train": 78,
+      "validation": 16,
+      "test": 16
+    },
+    "potato___late blight": {
+      "train": 504,
+      "validation": 108,
+      "test": 108
+    },
+    "squash___powdery mildew": {
+      "train": 926,
+      "validation": 198,
+      "test": 198
+    },
+    "strawberry___healthy": {
+      "train": 231,
+      "validation": 49,
+      "test": 49
+    },
+    "strawberry___leaf scorch": {
+      "train": 560,
+      "validation": 120,
+      "test": 120
+    },
+    "tomato___bacterial spot": {
+      "train": 1074,
+      "validation": 229,
+      "test": 229
+    },
+    "tomato___early blight": {
+      "train": 504,
+      "validation": 108,
+      "test": 108
+    },
+    "tomato___healthy": {
+      "train": 801,
+      "validation": 171,
+      "test": 170
+    },
+    "tomato___late blight": {
+      "train": 960,
+      "validation": 205,
+      "test": 206
+    },
+    "tomato___leaf mold": {
+      "train": 482,
+      "validation": 102,
+      "test": 102
+    },
+    "tomato___septoria leaf spot": {
+      "train": 894,
+      "validation": 191,
+      "test": 191
+    },
+    "tomato___spider mites two-spotted spider mite": {
+      "train": 846,
+      "validation": 181,
+      "test": 181
+    },
+    "tomato___target spot": {
+      "train": 710,
+      "validation": 151,
+      "test": 151
+    },
+    "tomato___tomato mosaic virus": {
+      "train": 195,
+      "validation": 40,
+      "test": 34
+    },
+    "tomato___tomato yellow leaf curl virus": {
+      "train": 2702,
+      "validation": 578,
+      "test": 578
+    }
+  }
+}
