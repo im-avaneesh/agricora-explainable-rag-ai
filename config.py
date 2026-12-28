@@ -32,5 +32,5 @@ class Config:
 
     GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
     LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "gemini").lower()  # gemini, ollama or none
-    GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+    GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
     OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.1")

@@ -5,7 +5,7 @@ from services.advice.checks import amounts, check_claim, check_sections
 from services.advice.chunking import MAX_WORDS, chunk_page, is_bibliography
 from services.advice.engine import AdviceEngine
 from services.advice.llm import make_provider
-from services.advice.retriever import BM25
+from services.advice.retriever import BM25, Retriever
 
 GOOD = {"summary": [{"text": "Early blight causes dark spots with rings.", "citations": [1], "quote": ""}]}
 
@@ -163,3 +163,9 @@ def test_engine_passes_the_disease_rule_to_retrieval(evidence, history):
             return [e for e in self.evidence if accept(e["text"])]
     result = AdviceEngine(Recorder(evidence), None, history).advise("tomato", "early blight")
     assert [e["title"] for e in result["evidence"]] == ["Guide A"]
+
+
+def test_missing_or_empty_index_is_explained(tmp_path):
+    for folder in (tmp_path, tmp_path / "absent"):
+        with pytest.raises(FileNotFoundError, match="build_index"):
+            Retriever(str(folder))
