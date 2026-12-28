@@ -3,7 +3,7 @@
     <li class="mb-3">
         <div class="d-flex justify-content-between small mb-1">
             <span class="text-ink">{{ guess.name }}</span>
-            <span class="text-steel font-mono">{{ "%.1f"|format(guess.confidence * 100) }}%</span>
+            <span class="text-steel font-mono">{{ "over 99.9" if guess.confidence > 0.999 else "%.1f"|format(guess.confidence * 100) }}%</span>
         </div>
         <div class="progress" style="height: 6px;" role="progressbar" aria-label="{{ guess.name }}"
              aria-valuenow="{{ (guess.confidence * 100)|round|int }}" aria-valuemin="0" aria-valuemax="100">

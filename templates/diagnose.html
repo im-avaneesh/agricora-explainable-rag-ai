@@ -46,14 +46,14 @@
 {% endblock %}
 
 {% block content %}
-<div class="row justify-content-center mt-5 pt-3">
+<div class="container"><div class="row justify-content-center mt-3 mb-5">
     <div class="col-md-8 col-lg-6">
-        <div class="card card-base shadow-none">
-            <h2 class="h3 fw-bold text-center mb-2">Diagnostic Engine</h2>
+        <div class="card card-base shadow-none p-4">
+            <h2 class="h3 fw-bold text-center mb-2">Diagnose a leaf</h2>
             <p class="text-steel text-center mb-4 small">Upload a clear photo of the plant leaf. For best results, ensure the leaf fills the frame and is well-lit.</p>
             
             <form action="{{ url_for('diagnose.diagnose') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
-                <div class="upload-container" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-container" id="dropZone" role="button" tabindex="0" aria-label="Choose a leaf image" onclick="document.getElementById('fileInput').click()">
                     <i class="bi bi-image upload-icon"></i>
                     <h5 class="fw-bold mb-1" style="font-size: 16px;">Drop image here or click to browse</h5>
                     <p class="text-steel small mb-0 font-mono" style="font-size: 13px;">Accepts .JPG, .JPEG, .PNG up to 16MB</p>
@@ -66,7 +66,7 @@
 
                 <div class="d-grid mt-4">
                     <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
-                        Run Inference
+                        Diagnose
                     </button>
                 </div>
 
@@ -82,7 +82,7 @@
             </form>
         </div>
     </div>
-</div>
+</div></div>
 {% endblock %}
 
 {% block extra_js %}
@@ -96,6 +96,18 @@
 
     fileInput.addEventListener('change', function(e) {
         handleFiles(this.files);
+    });
+
+    dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+    });
+    imagePreview.style.cursor = 'pointer';
+    imagePreview.title = 'Choose another image';
+    imagePreview.addEventListener('click', () => fileInput.click());
+
+    // The browser may restore this page with the spinner still showing after "Back".
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted) { loadingSpinner.style.display = 'none'; submitBtn.style.display = ''; }
     });
 
     // Drag and Drop support

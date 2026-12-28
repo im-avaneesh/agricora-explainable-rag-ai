@@ -2,7 +2,7 @@
 {% block title %}Prediction History - Agricora AI{% endblock %}
 
 {% block content %}
-<div class="container mt-5 pt-3">
+<div class="container mt-3">
     <div class="row mb-5">
         <div class="col-12 d-flex justify-content-between align-items-center">
             <div>
@@ -25,7 +25,7 @@
                         <th class="border-0">Crop</th>
                         <th class="border-0">Diagnosis</th>
                         <th class="border-0">Confidence</th>
-                        <th class="border-0">Publishers cited</th>
+                        <th class="border-0">Publishers found</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -37,12 +37,12 @@
                                  alt="Source Image" class="rounded-3 border border-hairline-soft" style="width: 48px; height: 48px; object-fit: cover;">
                             {% else %}
                             <div class="rounded-3 border border-hairline-soft bg-surface-soft d-flex align-items-center justify-content-center text-steel" style="width: 48px; height: 48px;" title="Image unavailable">
-                                <i class="bi bi-leaf text-muted"></i>
+                                <i class="bi bi-flower1 text-muted"></i>
                             </div>
                             {% endif %}
                         </td>
                         <td>
-                            <div class="font-mono text-steel small mb-1">{{ record.timestamp[:19] }}</div>
+                            <div class="font-mono text-steel small mb-1">{{ record.timestamp[:16]|replace('T', ' ') }}</div>
                             <div class="badge bg-surface-soft border-hairline text-steel rounded-pill" style="font-size: 10px;">
                                 {{ record.provider or 'No advice' }}
                             </div>
@@ -57,7 +57,7 @@
                                 <span class="badge badge-danger"><i class="bi bi-exclamation-circle me-1"></i> {{ record.disease }}</span>
                             {% endif %}
                         </td>
-                        <td class="font-mono text-charcoal">{{ "%.1f"|format(record.cnn_confidence) }}%</td>
+                        <td class="font-mono text-charcoal">{{ "over 99.9" if record.cnn_confidence > 99.9 else "%.1f"|format(record.cnn_confidence) }}%</td>
                         <td>
                             <span class="text-steel font-mono small">{{ record.source_diversity or 0 }}</span>
                         </td>

@@ -2,9 +2,9 @@
 {% block title %}About - Agricora AI{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-8 text-center mb-5 mt-5">
+    <div class="col-md-8 text-center mb-4 mt-3">
         <h2 class="display-lg fw-bold text-ink mb-3" style="letter-spacing: -1px;">About the Project</h2>
-        <p class="text-steel">Final Year Major Project: Crop Disease Detection using Explainable AI</p>
+        <p class="text-steel">Final Year Major Project: Crop Disease Detection using heatmaps and cited advice</p>
     </div>
 </div>
 
@@ -24,7 +24,9 @@
                             <li class="mb-2"><strong class="text-ink">Framework:</strong> TensorFlow & Keras</li>
                             <li class="mb-2"><strong class="text-ink">Methodology:</strong> Transfer Learning</li>
                             <li class="mb-2"><strong class="text-ink">Classes Supported:</strong> 44 distinct crop/disease combinations</li>
-                            <li class="mb-2"><strong class="text-ink">Explainable AI:</strong> Grad-CAM for visualizing CNN feature activations</li>
+                            <li class="mb-2"><strong class="text-ink">Explanation:</strong> Grad-CAM heatmap of the areas that influenced the prediction</li>
+                            <li class="mb-2"><strong class="text-ink">Test accuracy:</strong> 95.2% on 5,789 images with no copies in the training data</li>
+                            <li class="mb-0"><strong class="text-ink">Weak spots:</strong> 72.8% on cassava field photos and 69.8% on rice. Most other images were taken on plain backgrounds, so expect lower accuracy on a farm.</li>
                         </ul>
                     </div>
                 </div>

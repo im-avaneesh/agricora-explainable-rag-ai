@@ -65,8 +65,8 @@ class AdviceEngine:
         try:
             raw, result["meta"]["llm_ms"] = timed(self.provider.generate, prompt)
         except Exception as error:
-            # The message can contain request details, so log the type only.
-            log.warning("Advice generation failed: %s", type(error).__name__)
+            # The message can contain request details, so log only its type and code.
+            log.warning("Advice generation failed: %s %s", type(error).__name__, getattr(error, "code", ""))
             return {**result, "status": "provider_error"}
         similarity = checks.sentence_similarity(self.retriever.embedder)
         result["sections"], result["removed"] = checks.check_sections(raw, evidence, similarity)

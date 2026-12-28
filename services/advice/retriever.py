@@ -50,7 +50,7 @@ class BM25:
 
 class Retriever:
     def __init__(self, index_dir):
-        if not os.path.isdir(index_dir):
+        if not os.path.exists(os.path.join(index_dir, "chroma.sqlite3")):
             raise FileNotFoundError(f"No knowledge index at {index_dir}. Run: python -m scripts.build_index")
         import chromadb
         from chromadb.config import Settings

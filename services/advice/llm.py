@@ -40,7 +40,7 @@ class Gemini:
         self._model = model
         # Retries only temporary errors, such as "model overloaded" or a rate limit.
         self._client = genai.Client(api_key=api_key, http_options=types.HttpOptions(
-            timeout=60000, retry_options=types.HttpRetryOptions(attempts=3)))
+            timeout=30000, retry_options=types.HttpRetryOptions(attempts=2)))
 
     def generate(self, prompt):
         response = self._client.models.generate_content(
