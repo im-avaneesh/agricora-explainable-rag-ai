@@ -70,7 +70,6 @@ def main():
     probs = apply_temperature(raw, calibration["temperature"])
     pred = probs.argmax(1)
     correct = pred == y
-    present = sorted(set(y))
 
     def scores(mask):
         labels = sorted(set(y[mask]))
@@ -83,7 +82,8 @@ def main():
     accepted = probs.max(1) >= calibration["threshold"]
     precision, recall, f1, support = precision_recall_fscore_support(y, pred, labels=range(len(names)), zero_division=0)
     overall = scores(everything)
-    overall["macro_f1_ci95"] = group_bootstrap(groups, lambda i: macro_f1(y[i], pred[i], present))
+    # Average only the classes drawn. A class with one leaf group is often absent from a resample.
+    overall["macro_f1_ci95"] = group_bootstrap(groups, lambda i: macro_f1(y[i], pred[i], sorted(set(y[i]))))
     metrics = {
         "run": calibration["run"], "split": "test", "overall": overall,
         "field_photos_cassava": scores(crops == "Cassava"),

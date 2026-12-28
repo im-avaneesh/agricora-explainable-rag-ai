@@ -1,0 +1,314 @@
+{
+  "index_chunks": 11023,
+  "answerable": 62,
+  "unanswerable": 6,
+  "human_checked": 0,
+  "methods": {
+    "vector, no crop filter": {
+      "recall_at_5": 0.615,
+      "recall_at_5_ci95": [
+        0.533,
+        0.688
+      ],
+      "hit_at_5": 0.903,
+      "mrr": 0.82,
+      "median_ms": 4,
+      "missed_questions": [
+        12,
+        14,
+        38,
+        39,
+        42,
+        58
+      ]
+    },
+    "vector": {
+      "recall_at_5": 0.647,
+      "recall_at_5_ci95": [
+        0.569,
+        0.723
+      ],
+      "hit_at_5": 0.919,
+      "mrr": 0.824,
+      "median_ms": 6,
+      "missed_questions": [
+        12,
+        14,
+        39,
+        42,
+        58
+      ]
+    },
+    "BM25": {
+      "recall_at_5": 0.613,
+      "recall_at_5_ci95": [
+        0.53,
+        0.697
+      ],
+      "hit_at_5": 0.855,
+      "mrr": 0.684,
+      "median_ms": 6,
+      "missed_questions": [
+        12,
+        29,
+        35,
+        38,
+        40,
+        42,
+        48,
+        57,
+        58
+      ]
+    },
+    "hybrid": {
+      "recall_at_5": 0.713,
+      "recall_at_5_ci95": [
+        0.633,
+        0.787
+      ],
+      "hit_at_5": 0.919,
+      "mrr": 0.83,
+      "median_ms": 14,
+      "missed_questions": [
+        10,
+        12,
+        14,
+        40,
+        42
+      ]
+    },
+    "vector + re-rank": {
+      "recall_at_5": 0.765,
+      "recall_at_5_ci95": [
+        0.703,
+        0.822
+      ],
+      "hit_at_5": 0.984,
+      "mrr": 0.905,
+      "median_ms": 387,
+      "missed_questions": [
+        12
+      ]
+    },
+    "BM25 + re-rank": {
+      "recall_at_5": 0.781,
+      "recall_at_5_ci95": [
+        0.723,
+        0.838
+      ],
+      "hit_at_5": 0.984,
+      "mrr": 0.91,
+      "median_ms": 415,
+      "missed_questions": [
+        12
+      ]
+    },
+    "hybrid + re-rank": {
+      "recall_at_5": 0.773,
+      "recall_at_5_ci95": [
+        0.714,
+        0.831
+      ],
+      "hit_at_5": 0.984,
+      "mrr": 0.902,
+      "median_ms": 425,
+      "missed_questions": [
+        12
+      ]
+    }
+  },
+  "best_scores": {
+    "unanswerable": {
+      "63": 0.084,
+      "64": 0.036,
+      "65": 0.868,
+      "66": 0.725,
+      "67": 0.075,
+      "68": 0.654
+    },
+    "lowest_answerable": [
+      0.365,
+      0.448,
+      0.751,
+      0.811,
+      0.959,
+      0.969,
+      0.984,
+      0.988
+    ]
+  },
+  "app_evidence": {
+    "passages": 176,
+    "passages_without_rule": 198,
+    "without_rule_naming_disease": 156,
+    "diseases_answering_every_question": 27,
+    "diseases_with_questions": 31,
+    "per_disease": {
+      "Cassava___Bacterial Blight (CBB)": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "Cassava___Brown Streak Disease (CBSD)": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "Cassava___Green Mottle (CGM)": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "Cassava___Mosaic Disease (CMD)": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "Rice___BrownSpot": {
+        "passages": 6,
+        "questions_answered": "1/2",
+        "without_rule_naming_disease": "5/6"
+      },
+      "Rice___Hispa": {
+        "passages": 6,
+        "questions_answered": "1/2",
+        "without_rule_naming_disease": "3/6"
+      },
+      "Rice___LeafBlast": {
+        "passages": 6,
+        "questions_answered": "0/2",
+        "without_rule_naming_disease": "5/6"
+      },
+      "apple___apple scab": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "apple___black rot": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "5/6"
+      },
+      "apple___cedar apple rust": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "cherry (including sour)___powdery mildew": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "corn (maize)___cercospora leaf spot gray leaf spot": {
+        "passages": 2,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "3/6"
+      },
+      "corn (maize)___common rust": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "corn (maize)___northern leaf blight": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "grape___black rot": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "grape___esca (black measles)": {
+        "passages": 0,
+        "questions_answered": "0/0",
+        "without_rule_naming_disease": "0/6"
+      },
+      "grape___leaf blight (isariopsis leaf spot)": {
+        "passages": 0,
+        "questions_answered": "0/0",
+        "without_rule_naming_disease": "0/6"
+      },
+      "orange___haunglongbing (citrus greening)": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "peach___bacterial spot": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "3/6"
+      },
+      "pepper, bell___bacterial spot": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "potato___early blight": {
+        "passages": 5,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "3/6"
+      },
+      "potato___late blight": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "5/6"
+      },
+      "squash___powdery mildew": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "strawberry___leaf scorch": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "tomato___bacterial spot": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "5/6"
+      },
+      "tomato___early blight": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "2/6"
+      },
+      "tomato___late blight": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "tomato___leaf mold": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "tomato___septoria leaf spot": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "5/6"
+      },
+      "tomato___spider mites two-spotted spider mite": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      },
+      "tomato___target spot": {
+        "passages": 1,
+        "questions_answered": "1/2",
+        "without_rule_naming_disease": "1/6"
+      },
+      "tomato___tomato mosaic virus": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "3/6"
+      },
+      "tomato___tomato yellow leaf curl virus": {
+        "passages": 6,
+        "questions_answered": "2/2",
+        "without_rule_naming_disease": "6/6"
+      }
+    }
+  }
+}
