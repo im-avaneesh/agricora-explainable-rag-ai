@@ -43,6 +43,17 @@ def test_phone_rotation_is_applied(photo):
     assert Predictor.load_image(photo).shape == (400, 300, 3)
 
 
+def test_huge_and_broken_images_are_refused(tmp_path, monkeypatch):
+    path = tmp_path / "a.png"
+    Image.new("RGB", (100, 100)).save(path)
+    monkeypatch.setattr("services.vision.predictor.MAX_PIXELS", 5000)
+    with pytest.raises(ValueError, match="too many pixels"):
+        Predictor.load_image(str(path))
+    path.write_bytes(b"\x89PNG\r\n\x1a\nbroken")
+    with pytest.raises(ValueError, match="readable"):
+        Predictor.load_image(str(path))
+
+
 def test_missing_model_is_explained(tmp_path):
     with pytest.raises(FileNotFoundError, match="README"):
         Predictor(str(tmp_path))

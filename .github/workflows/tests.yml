@@ -20,7 +20,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       # The CPU build of PyTorch is much smaller than the default one.
-      - run: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install torch==2.8.0+cpu --extra-index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-dev.txt
       # No API key, model, index or full dataset is needed. The language model is stubbed,
       # and the one test that hashes the original images is skipped.

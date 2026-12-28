@@ -42,7 +42,7 @@ def engine(evidence, history, monkeypatch):
 # --- claims
 
 def test_claim_without_a_valid_citation_is_removed(evidence):
-    for citations in ([], [9], [0], ["1"], None):
+    for citations in ([], [9], [0], ["1"], None, 1, "1", [[1]], [True]):
         assert check_claim({"text": "Remove debris.", "citations": citations}, evidence)[1] == "no valid citation"
 
 
@@ -67,6 +67,7 @@ def test_amounts_reads_ranges_and_units():
     assert amounts("every 7 to 10 days") == {("7", "day"), ("10", "day")}
     assert amounts("1.5-2 lb/acre or 0.2%") == {("1.5", "lb"), ("2", "lb"), ("0.2", "%")}
     assert amounts("found in 2 regions") == set()
+    assert amounts("every two weeks") == {("2", "week")} == amounts("every 2 weeks")
 
 
 def test_unrelated_claim_is_removed(evidence):

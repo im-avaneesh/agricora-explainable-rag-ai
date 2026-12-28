@@ -3,6 +3,7 @@ import hashlib
 import itertools
 import json
 import logging
+import threading
 
 from services import labels
 from services.advice import checks, llm
@@ -76,11 +77,13 @@ class AdviceEngine:
 
 
 _engines = {}
+_lock = threading.Lock()
 
 
 def get_engine(config, history):
     """Create the engine on first use, so the app starts without loading any model."""
     key = (config["INDEX_DIR"], config["LLM_PROVIDER"], history.path)
-    if key not in _engines:
-        _engines[key] = AdviceEngine(Retriever(config["INDEX_DIR"]), llm.make_provider(config), history)
-    return _engines[key]
+    with _lock:
+        if key not in _engines:
+            _engines[key] = AdviceEngine(Retriever(config["INDEX_DIR"]), llm.make_provider(config), history)
+        return _engines[key]
