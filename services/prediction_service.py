@@ -64,6 +64,7 @@ def assess_image_quality(image_path):
         elif coverage_pct < 30 or multiple_leaves:
             status = "Fair"
             
+        print(f"[QUALITY] Image assessment completed -> Status: {status}, Resolution: {resolution}, Brightness: {brightness_status}, Blur: {blur_status}, Coverage: {coverage_pct}%")
         return {
             "status": status,
             "resolution": resolution,
@@ -128,8 +129,10 @@ def predict_and_recommend(image_path: str):
     Service-Oriented Architecture Entry Point.
     Executes CNN -> Quality Assessment -> RAG Engine -> Cache -> History.
     """
+    print(f"[PREDICT_AND_RECOMMEND] Starting pipeline for: {image_path}")
     pred_result = perform_prediction(image_path)
     if not pred_result.get("success"):
+        print(f"[PREDICT_AND_RECOMMEND] Prediction failed: {pred_result.get('error')}")
         return {"prediction": pred_result, "recommendation": None, "history_id": None}
         
     crop = pred_result['crop']
@@ -137,9 +140,12 @@ def predict_and_recommend(image_path: str):
     cnn_conf = pred_result['confidence']
     
     if disease.lower() == 'healthy':
+        print(f"[PREDICT_AND_RECOMMEND] Leaf is healthy ({crop}). Skipping treatment recommendation.")
         recommendation = None
     else:
+        print(f"[PREDICT_AND_RECOMMEND] Querying AKE RAG Engine for {crop} / {disease}...")
         recommendation = ake_engine.get_recommendation(crop, disease)
+        print(f"[PREDICT_AND_RECOMMEND] AKE RAG completed (cached={recommendation.get('cached', False) if recommendation else False}).")
     
     history = HistoryTracker()    
     history_id = history.record_prediction(
@@ -149,6 +155,7 @@ def predict_and_recommend(image_path: str):
         recommendation=recommendation,
         gradcam_path="" # GradCAM generated elsewhere or updated later
     )
+    print(f"[PREDICT_AND_RECOMMEND] Saved diagnosis record to History DB (ID: {history_id})")
     
     return {
         "prediction": pred_result,

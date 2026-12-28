@@ -10,14 +10,17 @@ def generate_heatmap(image_path, prediction_index):
     Generates a Grad-CAM heatmap for a given image and prediction index.
     Saves the heatmap and returns the filename.
     """
+    print(f"[GRAD-CAM SERVICE] Starting heatmap generation for: {image_path} (classIdx: {prediction_index})")
     try:
         predictor = get_predictor()
         if predictor.model is None:
+            print("[GRAD-CAM SERVICE] Warning: Predictor model is None.")
             return None
             
         # Load and preprocess image specifically for Grad-CAM
         original_image = cv2.imread(image_path)
         if original_image is None:
+            print(f"[GRAD-CAM SERVICE] Warning: Could not read image at {image_path}.")
             return None
             
         original_image = cv2.resize(original_image, (224, 224))
@@ -62,7 +65,8 @@ def generate_heatmap(image_path, prediction_index):
             else:
                 location = f"the {h_region}-{w_region} area of the leaf"
         
+        print(f"[GRAD-CAM SERVICE] Heatmap saved -> {filename}, focus region: {location}")
         return {"filename": filename, "focus_region": location}
     except Exception as e:
-        print(f"Error generating Grad-CAM: {str(e)}")
+        print(f"[GRAD-CAM SERVICE] Error generating Grad-CAM: {str(e)}")
         return None

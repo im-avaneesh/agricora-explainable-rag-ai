@@ -38,19 +38,24 @@ def diagnose():
             unique_filename = f"{uuid.uuid4().hex}_{filename}"
             filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], unique_filename)
             file.save(filepath)
+            print(f"[ROUTE /diagnose] Upload saved to: {filepath}")
             
             # Predict and Recommend via SOA
+            print(f"[ROUTE /diagnose] Stage 1: Initiating predict_and_recommend...")
             result_payload = predict_and_recommend(filepath)
             
             result = result_payload.get('prediction', {})
             if not result or not result.get('success'):
+                print(f"[ROUTE /diagnose] Prediction failed: {result.get('error')}")
                 flash(result.get('error', 'Prediction failed'), 'danger')
                 return redirect(request.url)
                 
             # GradCAM
+            print(f"[ROUTE /diagnose] Stage 2: Initiating Grad-CAM for classIdx={result['prediction_index']}...")
             heatmap_data = generate_heatmap(filepath, result['prediction_index'])
             heatmap_filename = heatmap_data['filename'] if heatmap_data else None
             focus_region = heatmap_data['focus_region'] if heatmap_data else "the leaf"
+            print(f"[ROUTE /diagnose] Grad-CAM completed -> Heatmap file: {heatmap_filename}")
             
             recommendation = result_payload.get('recommendation')
             history_id = result_payload.get('history_id')
@@ -84,6 +89,7 @@ def diagnose():
                 except Exception:
                     pass
             
+            print(f"[ROUTE /diagnose] Stage 3: Rendering result.html for {result['crop']} - {result['disease']}")
             return render_template(
                 'result.html',
                 uploaded_image=unique_filename,

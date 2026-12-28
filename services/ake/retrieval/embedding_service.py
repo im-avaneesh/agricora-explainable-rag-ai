@@ -12,9 +12,13 @@ class EmbeddingService:
     def model(self):
         """Lazy load the model to save memory if not immediately needed."""
         if self._model is None:
-            # Setting device to cpu explicitly for broad compatibility, 
-            # though sentence-transformers will use MPS/CUDA if available.
-            self._model = SentenceTransformer(self.model_name)
+            # Setting device to cpu explicitly for broad compatibility and to avoid
+            # Apple Silicon Metal shader compilation issues on MPS.
+            # Try loading from local cache first to avoid slow network checks/retries
+            try:
+                self._model = SentenceTransformer(self.model_name, device="cpu", local_files_only=True)
+            except Exception:
+                self._model = SentenceTransformer(self.model_name, device="cpu")
         return self._model
         
     def generate_embedding(self, text: str) -> List[float]:

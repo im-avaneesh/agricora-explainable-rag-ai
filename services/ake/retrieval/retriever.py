@@ -15,8 +15,12 @@ class HybridRetriever:
     @property
     def reranker(self):
         if self._reranker is None:
-            # Lightweight cross-encoder
-            self._reranker = CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2', max_length=512)
+            # Lightweight cross-encoder explicitly on CPU for stability.
+            # Try loading from local cache first to avoid slow network checks/retries.
+            try:
+                self._reranker = CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2', max_length=512, device="cpu", local_files_only=True)
+            except Exception:
+                self._reranker = CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2', max_length=512, device="cpu")
         return self._reranker
         
     def _normalize_crop(self, raw_crop: str) -> str:

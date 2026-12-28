@@ -1,3 +1,8 @@
+# Configure TensorFlow device visibility BEFORE any model or route imports
+from services.tf_device_config import configure_tf_devices
+configure_tf_devices()
+
+import os
 from flask import Flask
 from config import Config
 from routes import register_routes
@@ -31,4 +36,8 @@ def create_app(config_class=Config):
 
 if __name__ == '__main__':
     app = create_app()
-    app.run(host='0.0.0.0', debug=True, port=5001)
+    # Disable Flask debug reloader by default to prevent duplicate processes,
+    # redundant model loading in memory, and reloader restarts bypassing device configuration.
+    use_reloader = os.environ.get('FLASK_USE_RELOADER', 'false').lower() in ('true', '1', 'yes')
+    debug = os.environ.get('FLASK_DEBUG', 'true').lower() in ('true', '1', 'yes')
+    app.run(host='0.0.0.0', debug=debug, use_reloader=use_reloader, port=5001)
