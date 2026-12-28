@@ -1,11 +1,18 @@
+# Python 3.9 to 3.11
 Flask==3.0.3
 Werkzeug==3.0.1
+python-dotenv==1.2.1
+
+# Vision
 tensorflow==2.15.0
-opencv-python-headless==4.9.0.80
 numpy==1.26.4
-pandas==2.2.1
 Pillow==10.2.0
-reportlab==4.1.0
-scikit-learn==1.4.1.post1
-matplotlib==3.8.3
-seaborn==0.13.2
+opencv-python-headless==4.9.0.80
+
+# Retrieval and advice
+chromadb==1.5.9
+sentence-transformers==5.1.2
+transformers==4.57.6
+torch==2.8.0
+google-genai==1.47.0
+requests==2.32.5

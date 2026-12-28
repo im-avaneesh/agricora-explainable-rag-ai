@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Uncertain result - Agricora AI{% endblock %}
+{% block content %}
+<div class="container" style="margin-top: 130px; padding-bottom: 120px; max-width: 900px;">
+    <h1 class="fw-bold text-ink mb-2" style="font-size: 2.2rem;">Uncertain. Please retake the photo.</h1>
+    <p class="text-steel mb-4">The model is not confident enough to name a disease, so no treatment advice is shown.</p>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <img src="{{ url_for('static', filename='uploads/' + image) }}" class="w-100 rounded-4" alt="Uploaded photo">
+            {% include "_photo_checks.html" %}
+        </div>
+        <div class="col-md-6">
+            <h2 class="fs-5 fw-bold text-ink">For a better photo</h2>
+            <ul class="text-steel">
+                <li>Fill the frame with one leaf.</li>
+                <li>Use daylight and avoid strong shadows.</li>
+                <li>Hold the camera still and check the focus.</li>
+            </ul>
+            <h2 class="fs-5 fw-bold text-ink mt-4">Closest matches (not a diagnosis)</h2>
+            {% include "_guesses.html" %}
+            <p class="text-steel small mt-3">Only 13 crops are supported. Other plants cannot be recognised.</p>
+            <a href="{{ url_for('diagnose.diagnose') }}" class="btn btn-primary rounded-pill mt-2">Try another photo</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

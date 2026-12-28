@@ -1,35 +1,36 @@
+"""Application settings. Every value can be overridden by an environment variable or .env."""
 import os
 
-class Config:
-    # Basic Flask configuration
-    SECRET_KEY = os.environ.get('SECRET_KEY') or 'super-secret-dev-key'
-    
-    # Path configuration
-    BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-    DATASET_PATH = os.path.join(BASE_DIR, 'dataset', 'train')
-    
-    # Model configuration
-    MODEL_DIR = os.path.join(BASE_DIR, 'models')
-    MODEL_PATH = os.path.join(MODEL_DIR, 'trained_model.keras')
-    CLASS_INDICES_PATH = os.path.join(MODEL_DIR, 'class_indices.json')
-    
-    # Upload and static file configuration
-    STATIC_FOLDER = os.path.join(BASE_DIR, 'static')
-    UPLOAD_FOLDER = os.path.join(STATIC_FOLDER, 'uploads')
-    HEATMAP_FOLDER = os.path.join(STATIC_FOLDER, 'heatmaps')
-    REPORTS_FOLDER = os.path.join(BASE_DIR, 'reports')
-    
-    # File rules
-    MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16 MB max upload
-    ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
-    
-    # Database
-    DATABASE_PATH = os.path.join(BASE_DIR, 'database', 'predictions.db')
+from dotenv import load_dotenv
 
-    @staticmethod
-    def init_app(app):
-        # Create directories if they do not exist
-        os.makedirs(Config.UPLOAD_FOLDER, exist_ok=True)
-        os.makedirs(Config.HEATMAP_FOLDER, exist_ok=True)
-        os.makedirs(Config.REPORTS_FOLDER, exist_ok=True)
-        os.makedirs(os.path.join(Config.BASE_DIR, 'database'), exist_ok=True)
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+load_dotenv(os.path.join(BASE_DIR, ".env"))  # must run before the class body reads the environment
+
+
+def _path(name, default):
+    return os.path.join(BASE_DIR, os.environ.get(name, default))
+
+
+def _flag(name, default="false"):
+    return os.environ.get(name, default).strip().lower() in ("1", "true", "yes")
+
+
+class Config:
+    SECRET_KEY = os.environ.get("SECRET_KEY")
+    HOST = os.environ.get("HOST", "127.0.0.1")
+    PORT = int(os.environ.get("PORT", "5001"))
+    DEBUG = _flag("DEBUG")
+
+    MODEL_DIR = _path("MODEL_DIR", "models/v2")
+    INDEX_DIR = _path("INDEX_DIR", "data/knowledge_index_v2")
+    HISTORY_DB = _path("HISTORY_DB", "data/history.db")
+
+    UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "uploads")
+    HEATMAP_FOLDER = os.path.join(BASE_DIR, "static", "heatmaps")
+    MAX_CONTENT_LENGTH = 16 * 1024 * 1024
+    ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
+
+    GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+    LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "gemini").lower()  # gemini, ollama or none
+    GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+    OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.1")
