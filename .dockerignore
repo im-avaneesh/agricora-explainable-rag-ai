@@ -21,7 +21,8 @@ extracted_chapters
 static/kb
 static/uploads
 static/heatmaps
-models
+models/*
+!models/v2
 data/ake_chroma_db
 data/knowledge_index*
 data/knowledge_library

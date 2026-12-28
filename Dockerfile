@@ -4,8 +4,9 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_DEFAULT_TIMEOUT=120 PIP_RET
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir torch==2.8.0+cpu --extra-index-url https://download.pytorch.org/whl/cpu \
- && pip install --no-cache-dir -r requirements.txt gunicorn==23.0.0
+# The CPU build is much smaller. It is a separate step so a failed download does not repeat the rest.
+RUN pip install --no-cache-dir torch==2.8.0+cpu --extra-index-url https://download.pytorch.org/whl/cpu
+RUN pip install --no-cache-dir -r requirements.txt gunicorn==23.0.0
 
 COPY . .
 RUN useradd --create-home app \
