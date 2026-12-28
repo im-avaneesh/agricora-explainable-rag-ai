@@ -1,43 +1,48 @@
-# Configure TensorFlow device visibility BEFORE any model or route imports
+"""Flask entry point: python app.py"""
+# TensorFlow devices must be configured before anything else imports TensorFlow.
 from services.tf_device_config import configure_tf_devices
+
 configure_tf_devices()
 
 import os
-from flask import Flask
+
+from flask import Flask, flash, redirect, render_template, url_for
+
 from config import Config
 from routes import register_routes
-from services.database_service import init_db
+from services.history import History
 
-def create_app(config_class=Config):
+
+def create_app(overrides=None):
     app = Flask(__name__)
-    app.config.from_object(config_class)
-
-    # Initialize directories
-    config_class.init_app(app)
-
-    # Initialize Database
-    init_db(app)
-
-    # Register blueprints (routes)
+    app.config.from_object(Config)
+    app.config.update(overrides or {})
+    if not app.config["SECRET_KEY"]:
+        raise RuntimeError(
+            "SECRET_KEY is not set. Add it to .env. Generate one with: "
+            "python -c \"import secrets; print(secrets.token_hex(32))\"")
+    os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+    os.makedirs(app.config["HEATMAP_FOLDER"], exist_ok=True)
+    History(app.config["HISTORY_DB"])
     register_routes(app)
 
-    # Register error handlers
-    from flask import render_template
-    
     @app.errorhandler(404)
-    def page_not_found(e):
-        return render_template('404.html'), 404
-        
+    def not_found(_error):
+        return render_template("404.html"), 404
+
+    @app.errorhandler(413)
+    def too_large(_error):
+        flash("The image is too large. The limit is 16 MB.", "danger")
+        return redirect(url_for("diagnose.diagnose"))
+
     @app.errorhandler(500)
-    def internal_server_error(e):
-        return render_template('500.html'), 500
+    def server_error(_error):
+        return render_template("500.html"), 500
 
     return app
 
-if __name__ == '__main__':
-    app = create_app()
-    # Disable Flask debug reloader by default to prevent duplicate processes,
-    # redundant model loading in memory, and reloader restarts bypassing device configuration.
-    use_reloader = os.environ.get('FLASK_USE_RELOADER', 'false').lower() in ('true', '1', 'yes')
-    debug = os.environ.get('FLASK_DEBUG', 'true').lower() in ('true', '1', 'yes')
-    app.run(host='0.0.0.0', debug=debug, use_reloader=use_reloader, port=5001)
+
+if __name__ == "__main__":
+    application = create_app()
+    application.run(host=application.config["HOST"], port=application.config["PORT"],
+                    debug=application.config["DEBUG"], use_reloader=False)

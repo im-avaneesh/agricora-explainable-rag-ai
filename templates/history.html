@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Prediction History - Crop Disease Detection{% endblock %}
+{% block title %}Prediction History - Agricora AI{% endblock %}
 
 {% block content %}
 <div class="container mt-5 pt-3">
@@ -25,7 +25,7 @@
                         <th class="border-0">Crop</th>
                         <th class="border-0">Diagnosis</th>
                         <th class="border-0">Confidence</th>
-                        <th class="border-0">Explainability</th>
+                        <th class="border-0">Publishers cited</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -44,25 +44,22 @@
                         <td>
                             <div class="font-mono text-steel small mb-1">{{ record.timestamp[:19] }}</div>
                             <div class="badge bg-surface-soft border-hairline text-steel rounded-pill" style="font-size: 10px;">
-                                {{ record.provider }}
+                                {{ record.provider or 'No advice' }}
                             </div>
                         </td>
                         <td class="fw-semibold text-ink">{{ record.crop }}</td>
                         <td>
                             {% if record.disease.lower() == 'healthy' %}
                                 <span class="badge badge-green"><i class="bi bi-check2-circle me-1"></i> Healthy</span>
+                            {% elif record.disease == 'Uncertain' %}
+                                <span class="badge bg-secondary">Uncertain</span>
                             {% else %}
                                 <span class="badge badge-danger"><i class="bi bi-exclamation-circle me-1"></i> {{ record.disease }}</span>
                             {% endif %}
                         </td>
                         <td class="font-mono text-charcoal">{{ "%.1f"|format(record.cnn_confidence) }}%</td>
                         <td>
-                            {% if record.ake_confidence != 'Unknown' %}
-                                <span class="text-charcoal font-mono small">{{ record.ake_confidence }}</span><br>
-                                <span class="text-steel font-mono" style="font-size: 10px;">{{ record.source_diversity }} sources</span>
-                            {% else %}
-                                <span class="text-muted small font-mono">N/A</span>
-                            {% endif %}
+                            <span class="text-steel font-mono small">{{ record.source_diversity or 0 }}</span>
                         </td>
                     </tr>
                     {% else %}
