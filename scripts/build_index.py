@@ -11,7 +11,7 @@ import csv
 import hashlib
 import os
 
-from services.advice.chunking import chunk_page, is_readable
+from services.advice.chunking import chunk_page, is_bibliography, is_readable
 from services.advice.retriever import COLLECTION, load_model, EMBEDDER
 
 MANIFEST = "data/knowledge/manifest.csv"
@@ -44,7 +44,7 @@ def chunks_for(rows, library):
         with fitz.open(os.path.join(library, row["file"])) as document:
             for number, page in enumerate(document, 1):
                 for text in chunk_page(page.get_text()):
-                    if not is_readable(text):
+                    if not is_readable(text) or is_bibliography(text):
                         unreadable += 1
                         continue
                     key = (row["crop"], text)
@@ -75,7 +75,7 @@ def main():
     if os.path.exists(args.out):
         raise SystemExit(f"{args.out} already exists. Choose a new folder with --out.")
     chunks, repeated, unreadable = chunks_for(rows, args.library)
-    print(f"{len(chunks)} chunks ({repeated} repeated and {unreadable} unreadable chunks skipped)")
+    print(f"{len(chunks)} chunks ({repeated} repeated and {unreadable} unreadable or bibliography chunks skipped)")
     vectors = load_model("embedder", EMBEDDER).encode([c["text"] for c in chunks], batch_size=64, show_progress_bar=True)
 
     import chromadb
