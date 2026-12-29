@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Prediction History - Crop Disease Detection{% endblock %}
+{% block title %}Prediction History - Agricora AI{% endblock %}
 
 {% block content %}
-<div class="container mt-5 pt-3">
+<div class="container mt-3">
     <div class="row mb-5">
         <div class="col-12 d-flex justify-content-between align-items-center">
             <div>
                 <h1 class="display-lg fw-bold text-ink mb-2" style="letter-spacing: -1.5px;">History log</h1>
-                <p class="text-steel mb-0">Chronological record of all model inferences.</p>
+                <p class="text-steel mb-0">Your last 50 diagnoses, newest first.</p>
             </div>
             <a href="{{ url_for('diagnose.diagnose') }}" class="btn btn-primary rounded-pill fw-medium">
                 New Scan
@@ -21,11 +21,11 @@
                 <thead>
                     <tr>
                         <th class="ps-4 border-0">Source Image</th>
-                        <th class="border-0">Date & Source</th>
+                        <th class="border-0">Date (UTC) and model</th>
                         <th class="border-0">Crop</th>
                         <th class="border-0">Diagnosis</th>
                         <th class="border-0">Confidence</th>
-                        <th class="border-0">Explainability</th>
+                        <th class="border-0">Publishers found</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -37,32 +37,29 @@
                                  alt="Source Image" class="rounded-3 border border-hairline-soft" style="width: 48px; height: 48px; object-fit: cover;">
                             {% else %}
                             <div class="rounded-3 border border-hairline-soft bg-surface-soft d-flex align-items-center justify-content-center text-steel" style="width: 48px; height: 48px;" title="Image unavailable">
-                                <i class="bi bi-leaf text-muted"></i>
+                                <i class="bi bi-flower1 text-muted"></i>
                             </div>
                             {% endif %}
                         </td>
                         <td>
-                            <div class="font-mono text-steel small mb-1">{{ record.timestamp[:19] }}</div>
+                            <div class="font-mono text-steel small mb-1">{{ record.timestamp[:16]|replace('T', ' ') }}</div>
                             <div class="badge bg-surface-soft border-hairline text-steel rounded-pill" style="font-size: 10px;">
-                                {{ record.provider }}
+                                {{ record.provider or 'No advice' }}
                             </div>
                         </td>
                         <td class="fw-semibold text-ink">{{ record.crop }}</td>
                         <td>
                             {% if record.disease.lower() == 'healthy' %}
                                 <span class="badge badge-green"><i class="bi bi-check2-circle me-1"></i> Healthy</span>
+                            {% elif record.disease == 'Uncertain' %}
+                                <span class="badge bg-secondary">Uncertain</span>
                             {% else %}
                                 <span class="badge badge-danger"><i class="bi bi-exclamation-circle me-1"></i> {{ record.disease }}</span>
                             {% endif %}
                         </td>
-                        <td class="font-mono text-charcoal">{{ "%.1f"|format(record.cnn_confidence) }}%</td>
+                        <td class="font-mono text-charcoal">{{ "over 99.9" if record.cnn_confidence > 99.9 else "%.1f"|format(record.cnn_confidence) }}%</td>
                         <td>
-                            {% if record.ake_confidence != 'Unknown' %}
-                                <span class="text-charcoal font-mono small">{{ record.ake_confidence }}</span><br>
-                                <span class="text-steel font-mono" style="font-size: 10px;">{{ record.source_diversity }} sources</span>
-                            {% else %}
-                                <span class="text-muted small font-mono">N/A</span>
-                            {% endif %}
+                            <span class="text-steel font-mono small">{{ record.source_diversity or 0 }}</span>
                         </td>
                     </tr>
                     {% else %}

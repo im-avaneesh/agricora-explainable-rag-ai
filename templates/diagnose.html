@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Diagnose - Crop Disease Detection{% endblock %}
+{% block title %}Diagnose - Agricora AI{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -46,14 +46,14 @@
 {% endblock %}
 
 {% block content %}
-<div class="row justify-content-center mt-5 pt-3">
+<div class="container"><div class="row justify-content-center mt-3 mb-5">
     <div class="col-md-8 col-lg-6">
-        <div class="card card-base shadow-none">
-            <h2 class="h3 fw-bold text-center mb-2">Diagnostic Engine</h2>
+        <div class="card card-base shadow-none p-4">
+            <h2 class="h3 fw-bold text-center mb-2">Diagnose a leaf</h2>
             <p class="text-steel text-center mb-4 small">Upload a clear photo of the plant leaf. For best results, ensure the leaf fills the frame and is well-lit.</p>
             
             <form action="{{ url_for('diagnose.diagnose') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
-                <div class="upload-container" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-container" id="dropZone" role="button" tabindex="0" aria-label="Choose a leaf image" onclick="document.getElementById('fileInput').click()">
                     <i class="bi bi-image upload-icon"></i>
                     <h5 class="fw-bold mb-1" style="font-size: 16px;">Drop image here or click to browse</h5>
                     <p class="text-steel small mb-0 font-mono" style="font-size: 13px;">Accepts .JPG, .JPEG, .PNG up to 16MB</p>
@@ -66,7 +66,7 @@
 
                 <div class="d-grid mt-4">
                     <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
-                        Run Inference
+                        Diagnose
                     </button>
                 </div>
 
@@ -77,23 +77,12 @@
                         </div>
                     </div>
                     
-                    <div class="workflow-steps font-mono small text-steel" style="max-width: 380px; margin: 0 auto; text-align: left;">
-                        <div class="workflow-step" id="step-1"><i class="bi bi-circle me-2"></i> Searching trusted agricultural organizations...</div>
-                        <div class="workflow-step ms-4" id="step-2" style="display:none;"><i class="bi bi-circle me-2"></i> Government of India</div>
-                        <div class="workflow-step ms-4" id="step-3" style="display:none;"><i class="bi bi-circle me-2"></i> ICAR</div>
-                        <div class="workflow-step ms-4" id="step-4" style="display:none;"><i class="bi bi-circle me-2"></i> Agricultural Universities</div>
-                        <div class="workflow-step ms-4" id="step-5" style="display:none;"><i class="bi bi-circle me-2"></i> International Research Organizations</div>
-                        <div class="workflow-step mt-2" id="step-6" style="display:none;"><i class="bi bi-circle me-2"></i> Retrieving agricultural guidance...</div>
-                        <div class="workflow-step" id="step-7" style="display:none;"><i class="bi bi-circle me-2"></i> Analyzing recommendations...</div>
-                        <div class="workflow-step" id="step-8" style="display:none;"><i class="bi bi-circle me-2"></i> Comparing trusted sources...</div>
-                        <div class="workflow-step" id="step-9" style="display:none;"><i class="bi bi-circle me-2"></i> Generating advisory...</div>
-                        <div class="workflow-step" id="step-10" style="display:none;"><i class="bi bi-circle me-2"></i> Preparing final report...</div>
-                    </div>
+                    <p class="text-steel">Classifying the photo, then searching the library. The first run also loads the models and takes longer.</p>
                 </div>
             </form>
         </div>
     </div>
-</div>
+</div></div>
 {% endblock %}
 
 {% block extra_js %}
@@ -107,6 +96,18 @@
 
     fileInput.addEventListener('change', function(e) {
         handleFiles(this.files);
+    });
+
+    dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+    });
+    imagePreview.style.cursor = 'pointer';
+    imagePreview.title = 'Choose another image';
+    imagePreview.addEventListener('click', () => fileInput.click());
+
+    // The browser may restore this page with the spinner still showing after "Back".
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted) { loadingSpinner.style.display = 'none'; submitBtn.style.display = ''; }
     });
 
     // Drag and Drop support
@@ -144,34 +145,6 @@
     uploadForm.addEventListener('submit', function() {
         submitBtn.style.display = 'none';
         loadingSpinner.style.display = 'block';
-        
-        // Simulate workflow progression
-        const steps = [
-            { id: 'step-1', delay: 200 },
-            { id: 'step-2', delay: 800 },
-            { id: 'step-3', delay: 1400 },
-            { id: 'step-4', delay: 2000 },
-            { id: 'step-5', delay: 2600 },
-            { id: 'step-6', delay: 3200 },
-            { id: 'step-7', delay: 4500 },
-            { id: 'step-8', delay: 5500 },
-            { id: 'step-9', delay: 6500 },
-            { id: 'step-10', delay: 7500 }
-        ];
-        
-        steps.forEach((step, index) => {
-            setTimeout(() => {
-                const el = document.getElementById(step.id);
-                if (el) {
-                    el.style.display = 'block';
-                    if (index > 0 && index < 5) {
-                        el.innerHTML = `<i class="bi bi-check2 text-success me-2"></i> <span class="text-steel">${el.innerText}</span>`;
-                    } else {
-                        el.innerHTML = `<i class="bi bi-check-circle-fill text-success me-2"></i> <span class="text-ink fw-medium">${el.innerText}</span>`;
-                    }
-                }
-            }, step.delay);
-        });
     });
 </script>
 <!-- Bootstrap Icons -->

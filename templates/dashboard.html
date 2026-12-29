@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Analytics Dashboard - Crop Disease Detection{% endblock %}
+{% block title %}Dashboard - Agricora AI{% endblock %}
 
 {% block content %}
-<div class="container mt-5 pt-3">
+<div class="container mt-3">
     <div class="row mb-5">
         <div class="col-12">
             <h1 class="display-lg fw-bold text-ink mb-2" style="letter-spacing: -1.5px;">Analytics</h1>
-            <p class="text-steel mb-0">Platform-wide inference metrics and detection trends.</p>
+            <p class="text-steel mb-0">Results from every photo diagnosed with this copy of the app. Healthy and diseased counts are predictions, not confirmed cases.</p>
         </div>
     </div>
 
@@ -23,7 +23,7 @@
         <div class="col-md-4">
             <div class="card card-base shadow-none h-100 p-4">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="text-uppercase fw-semibold text-steel small mb-0" style="letter-spacing: 0.5px;">Healthy Crops</h6>
+                    <h6 class="text-uppercase fw-semibold text-steel small mb-0" style="letter-spacing: 0.5px;">Predicted Healthy</h6>
                     <i class="bi bi-shield-check text-success opacity-75"></i>
                 </div>
                 <h2 class="display-5 fw-bold text-ink mb-0">{{ healthy }}</h2>
@@ -32,7 +32,7 @@
         <div class="col-md-4">
             <div class="card card-base shadow-none h-100 p-4">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="text-uppercase fw-semibold text-steel small mb-0" style="letter-spacing: 0.5px;">Detected Issues</h6>
+                    <h6 class="text-uppercase fw-semibold text-steel small mb-0" style="letter-spacing: 0.5px;">Predicted Diseased</h6>
                     <i class="bi bi-bug text-danger opacity-75"></i>
                 </div>
                 <h2 class="display-5 fw-bold text-ink mb-0">{{ diseased }}</h2>
@@ -44,10 +44,10 @@
         <div class="col-md-4">
             <div class="card card-base shadow-none h-100 p-4 border-hairline">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="text-uppercase fw-semibold text-steel small mb-0" style="letter-spacing: 0.5px;">Avg CNN Confidence</h6>
+                    <h6 class="text-uppercase fw-semibold text-steel small mb-0" style="letter-spacing: 0.5px;">Avg Model Confidence</h6>
                     <i class="bi bi-bullseye" style="color: var(--m-brand-green); opacity: 0.75;"></i>
                 </div>
-                <h2 class="display-5 fw-bold text-ink mb-0">{{ avg_confidence }}%</h2>
+                <h2 class="display-5 fw-bold text-ink mb-0">{{ '%.1f'|format(confidence or 0) }}%</h2>
             </div>
         </div>
         <div class="col-md-4">
@@ -56,16 +56,16 @@
                     <h6 class="text-uppercase fw-semibold text-steel small mb-0" style="letter-spacing: 0.5px;">Avg Retrieval Time</h6>
                     <i class="bi bi-database-down text-primary opacity-75"></i>
                 </div>
-                <h2 class="display-5 fw-bold text-ink mb-0">{{ avg_retrieval }} <span class="fs-6 text-steel fw-normal">ms</span></h2>
+                <h2 class="display-5 fw-bold text-ink mb-0">{{ (retrieval_ms or 0)|round|int }} <span class="fs-6 text-steel fw-normal">ms</span></h2>
             </div>
         </div>
         <div class="col-md-4">
             <div class="card card-base shadow-none h-100 p-4 border-hairline">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="text-uppercase fw-semibold text-steel small mb-0" style="letter-spacing: 0.5px;">Avg LLM Latency</h6>
+                    <h6 class="text-uppercase fw-semibold text-steel small mb-0" style="letter-spacing: 0.5px;">Avg Advice Writing Time</h6>
                     <i class="bi bi-cpu text-warning opacity-75"></i>
                 </div>
-                <h2 class="display-5 fw-bold text-ink mb-0">{{ avg_llm }} <span class="fs-6 text-steel fw-normal">ms</span></h2>
+                <h2 class="display-5 fw-bold text-ink mb-0">{{ (llm_ms or 0)|round|int }} <span class="fs-6 text-steel fw-normal">ms</span></h2>
             </div>
         </div>
     </div>
@@ -86,7 +86,7 @@
         <div class="col-lg-6">
             <div class="card card-base shadow-none h-100">
                 <div class="card-header bg-canvas border-bottom border-hairline-soft py-3 px-0 mx-4">
-                    <h4 class="h5 fw-bold text-ink mb-0">Frequent Pathogens</h4>
+                    <h4 class="h5 fw-bold text-ink mb-0">Most frequent conditions</h4>
                 </div>
                 <div class="card-body p-4 text-center" style="position: relative; height:300px; width:100%;">
                     <canvas id="diseaseChart"></canvas>
@@ -98,17 +98,18 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
 <script>
+    Chart.defaults.color = '#8a8f98';
     // Health Ratio Chart (Doughnut)
     const ctxHealth = document.getElementById('healthChart').getContext('2d');
     new Chart(ctxHealth, {
         type: 'doughnut',
         data: {
-            labels: ['Healthy', 'Diseased'],
+            labels: ['Healthy', 'Diseased', 'Uncertain'],
             datasets: [{
-                data: [{{ healthy }}, {{ diseased }}],
-                backgroundColor: ['#2ecc71', '#e74c3c'],
+                data: [{{ healthy }}, {{ diseased }}, {{ uncertain }}],
+                backgroundColor: ['#2ecc71', '#e74c3c', '#95a5a6'],
                 borderWidth: 0
             }]
         },

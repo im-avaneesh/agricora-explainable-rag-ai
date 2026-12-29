@@ -1,0 +1,11 @@
+{
+  "run": "unfreeze",
+  "fitted_on": "validation",
+  "temperature": 1.34,
+  "threshold": 0.56,
+  "target_accuracy": 0.97,
+  "ece_before": 0.0144,
+  "ece_after": 0.0045,
+  "validation_accuracy_when_accepted": 0.9702,
+  "validation_share_accepted": 0.9539
+}

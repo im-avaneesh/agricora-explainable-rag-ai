@@ -1,105 +1,75 @@
+import logging
 import os
 import uuid
-import json
-from flask import Blueprint, render_template, request, current_app, redirect, url_for, flash
-from werkzeug.utils import secure_filename
-from services.prediction_service import predict_and_recommend
-from services.gradcam_service import generate_heatmap
 
-diagnose_bp = Blueprint('diagnose', __name__)
+from flask import Blueprint, current_app, flash, redirect, render_template, request
 
-def allowed_file(filename):
-    return '.' in filename and \
-           filename.rsplit('.', 1)[1].lower() in current_app.config['ALLOWED_EXTENSIONS']
+from services import labels
+from services.advice.engine import get_engine
+from services.history import UNCERTAIN, History
+from services.vision import gradcam, quality
+from services.vision.predictor import get_predictor
 
-def load_disease_info(class_name):
-    info_path = os.path.join(current_app.config['BASE_DIR'], 'data', 'disease_info.json')
-    if os.path.exists(info_path):
-        with open(info_path, 'r') as f:
-            data = json.load(f)
-            return data.get(class_name, None)
-    return None
+diagnose_bp = Blueprint("diagnose", __name__)
+log = logging.getLogger(__name__)
 
-@diagnose_bp.route('/diagnose', methods=['GET', 'POST'])
+
+def _extension(filename):
+    return filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+
+
+@diagnose_bp.route("/diagnose", methods=["GET", "POST"])
 def diagnose():
-    if request.method == 'POST':
-        if 'image' not in request.files:
-            flash('No file part', 'danger')
-            return redirect(request.url)
-            
-        file = request.files['image']
-        
-        if file.filename == '':
-            flash('No selected file', 'danger')
-            return redirect(request.url)
-            
-        if file and allowed_file(file.filename):
-            filename = secure_filename(file.filename)
-            unique_filename = f"{uuid.uuid4().hex}_{filename}"
-            filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], unique_filename)
-            file.save(filepath)
-            
-            # Predict and Recommend via SOA
-            result_payload = predict_and_recommend(filepath)
-            
-            result = result_payload.get('prediction', {})
-            if not result or not result.get('success'):
-                flash(result.get('error', 'Prediction failed'), 'danger')
-                return redirect(request.url)
-                
-            # GradCAM
-            heatmap_data = generate_heatmap(filepath, result['prediction_index'])
-            heatmap_filename = heatmap_data['filename'] if heatmap_data else None
-            focus_region = heatmap_data['focus_region'] if heatmap_data else "the leaf"
-            
-            recommendation = result_payload.get('recommendation')
-            history_id = result_payload.get('history_id')
-            
-            # AI Health Assessment Generation (kept for backward compatibility or UI context)
-            q_status = result['image_quality']['status']
-            q_phrase = "increases prediction reliability" if q_status in ["Excellent", "Good"] else "may reduce prediction reliability"
-            
-            disease_name = result['disease']
-            if disease_name.lower() == 'healthy':
-                assessment_first_sentence = "The uploaded leaf appears to be healthy."
-            else:
-                assessment_first_sentence = f"The uploaded leaf shows symptoms consistent with {disease_name}."
-                
-            health_assessment = (
-                f"{assessment_first_sentence} "
-                f"Image quality is {q_status.lower()}, which {q_phrase}. "
-                f"Grad-CAM indicates the model focused primarily on {focus_region}. "
-            )
-            
-            # Note: We skip saving to the old database_service because HistoryTracker handles it.
-            
-            # Hotfix: Update HistoryTracker with the original uploaded image so the History page can display it.
-            # We do this here to avoid modifying backend logic in services/prediction_service.py
-            if history_id:
-                import sqlite3
-                db_path = os.path.join(current_app.config['BASE_DIR'], 'data', 'history.db')
-                try:
-                    with sqlite3.connect(db_path) as conn:
-                        conn.execute("UPDATE prediction_history SET gradcam_path = ? WHERE id = ?", (unique_filename, history_id))
-                except Exception:
-                    pass
-            
-            return render_template(
-                'result.html',
-                uploaded_image=unique_filename,
-                heatmap_image=heatmap_filename,
-                prediction_raw=result['prediction_raw'],
-                crop=result['crop'],
-                disease=result['disease'],
-                confidence=result['confidence'],
-                top_3=result['top_3'],
-                image_quality=result['image_quality'],
-                health_assessment=health_assessment,
-                recommendation=recommendation,
-                history_id=history_id
-            )
-        else:
-            flash('Allowed file types are png, jpg, jpeg', 'warning')
-            return redirect(request.url)
-            
-    return render_template('diagnose.html')
+    if request.method == "GET":
+        return render_template("diagnose.html")
+    config = current_app.config
+    upload = request.files.get("image")
+    if not upload or not upload.filename:
+        flash("Choose an image first.", "danger")
+        return redirect(request.url)
+    extension = _extension(upload.filename)
+    if extension not in config["ALLOWED_EXTENSIONS"]:
+        flash("Use a PNG or JPG image.", "warning")
+        return redirect(request.url)
+
+    try:
+        predictor = get_predictor(config["MODEL_DIR"])
+    except FileNotFoundError as error:
+        log.error("%s", error)
+        flash("The trained model is not installed. See the README.", "danger")
+        return redirect(request.url)
+
+    name = f"{uuid.uuid4().hex}.{extension}"
+    path = os.path.join(config["UPLOAD_FOLDER"], name)
+    upload.save(path)
+    try:
+        pixels = predictor.load_image(path)
+    except ValueError:
+        os.remove(path)
+        flash("That file could not be read as an image.", "danger")
+        return redirect(request.url)
+
+    prediction = predictor.predict(path)
+    image_quality = quality.assess(pixels)
+    history = History(config["HISTORY_DB"])
+    guesses = [{"name": f"{labels.crop_name(p['crop'])}: {labels.disease_name(p['disease'])}",
+                "confidence": p["confidence"]} for p in prediction["top_3"]]
+    if prediction["uncertain"]:
+        # No crop, disease or treatment is claimed below the threshold.
+        history.record("Unknown", UNCERTAIN, prediction["confidence"], name)
+        return render_template("uncertain.html", image=name, guesses=guesses, image_quality=image_quality)
+
+    heatmap = gradcam.save_overlay(predictor, path, prediction["index"], config["HEATMAP_FOLDER"])
+    healthy = labels.is_healthy(prediction["disease"])
+    advice = None
+    if not healthy:
+        try:
+            advice = get_engine(config, history).advise(prediction["crop"], prediction["disease"])
+        except FileNotFoundError as error:
+            log.warning("%s", error)
+    history.record(labels.crop_name(prediction["crop"]), labels.disease_name(prediction["disease"]),
+                   prediction["confidence"], name, advice)
+    return render_template("result.html", image=name, heatmap=heatmap, healthy=healthy, advice=advice,
+                           crop=labels.crop_name(prediction["crop"]),
+                           disease=labels.disease_name(prediction["disease"]),
+                           confidence=prediction["confidence"], guesses=guesses, image_quality=image_quality)

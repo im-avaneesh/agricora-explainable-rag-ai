@@ -1,0 +1,435 @@
+{
+  "run": "unfreeze",
+  "split": "test",
+  "overall": {
+    "images": 5789,
+    "leaf_groups": 2309,
+    "accuracy": 0.9523,
+    "accuracy_ci95": [
+      0.9448,
+      0.9588
+    ],
+    "macro_f1": 0.9273,
+    "macro_f1_ci95": [
+      0.9138,
+      0.9343
+    ]
+  },
+  "field_photos_cassava": {
+    "images": 386,
+    "leaf_groups": 385,
+    "accuracy": 0.728,
+    "accuracy_ci95": [
+      0.6822,
+      0.7714
+    ],
+    "macro_f1": 0.7335
+  },
+  "rice": {
+    "images": 361,
+    "leaf_groups": 311,
+    "accuracy": 0.6981,
+    "accuracy_ci95": [
+      0.6472,
+      0.7479
+    ],
+    "macro_f1": 0.6787
+  },
+  "other_crops": {
+    "images": 5042,
+    "leaf_groups": 1613,
+    "accuracy": 0.9877,
+    "accuracy_ci95": [
+      0.9825,
+      0.9921
+    ],
+    "macro_f1": 0.9834
+  },
+  "calibration": {
+    "ece_raw": 0.0137,
+    "ece_calibrated": 0.0072
+  },
+  "uncertain_rule": {
+    "threshold": 0.56,
+    "share_answered": 0.9617,
+    "accuracy_when_answered": 0.9714,
+    "accuracy_when_uncertain": 0.473
+  },
+  "per_crop": {
+    "Cassava": {
+      "images": 386,
+      "accuracy": 0.728,
+      "share_answered": 0.7979
+    },
+    "Rice": {
+      "images": 361,
+      "accuracy": 0.6981,
+      "share_answered": 0.6593
+    },
+    "apple": {
+      "images": 341,
+      "accuracy": 0.9912,
+      "share_answered": 1.0
+    },
+    "cherry (including sour)": {
+      "images": 173,
+      "accuracy": 0.9942,
+      "share_answered": 0.9942
+    },
+    "corn (maize)": {
+      "images": 414,
+      "accuracy": 0.9662,
+      "share_answered": 0.9903
+    },
+    "grape": {
+      "images": 418,
+      "accuracy": 1.0,
+      "share_answered": 1.0
+    },
+    "orange": {
+      "images": 594,
+      "accuracy": 1.0,
+      "share_answered": 1.0
+    },
+    "peach": {
+      "images": 287,
+      "accuracy": 1.0,
+      "share_answered": 1.0
+    },
+    "pepper, bell": {
+      "images": 266,
+      "accuracy": 0.9887,
+      "share_answered": 0.9962
+    },
+    "potato": {
+      "images": 232,
+      "accuracy": 0.9871,
+      "share_answered": 1.0
+    },
+    "squash": {
+      "images": 198,
+      "accuracy": 1.0,
+      "share_answered": 1.0
+    },
+    "strawberry": {
+      "images": 169,
+      "accuracy": 0.9822,
+      "share_answered": 1.0
+    },
+    "tomato": {
+      "images": 1950,
+      "accuracy": 0.9821,
+      "share_answered": 0.9923
+    }
+  },
+  "per_class": {
+    "Cassava___Bacterial Blight (CBB)": {
+      "precision": 0.6575,
+      "recall": 0.6857,
+      "f1": 0.6713,
+      "images": 70,
+      "leaf_groups": 70
+    },
+    "Cassava___Brown Streak Disease (CBSD)": {
+      "precision": 0.6771,
+      "recall": 0.7831,
+      "f1": 0.7263,
+      "images": 83,
+      "leaf_groups": 83
+    },
+    "Cassava___Green Mottle (CGM)": {
+      "precision": 0.7671,
+      "recall": 0.8,
+      "f1": 0.7832,
+      "images": 70,
+      "leaf_groups": 69
+    },
+    "Cassava___Healthy": {
+      "precision": 0.7381,
+      "recall": 0.62,
+      "f1": 0.6739,
+      "images": 100,
+      "leaf_groups": 100
+    },
+    "Cassava___Mosaic Disease (CMD)": {
+      "precision": 0.8333,
+      "recall": 0.7937,
+      "f1": 0.813,
+      "images": 63,
+      "leaf_groups": 63
+    },
+    "Rice___BrownSpot": {
+      "precision": 0.619,
+      "recall": 0.7358,
+      "f1": 0.6724,
+      "images": 53,
+      "leaf_groups": 42
+    },
+    "Rice___Healthy": {
+      "precision": 0.7724,
+      "recall": 0.7089,
+      "f1": 0.7393,
+      "images": 158,
+      "leaf_groups": 140
+    },
+    "Rice___Hispa": {
+      "precision": 0.5932,
+      "recall": 0.5556,
+      "f1": 0.5738,
+      "images": 63,
+      "leaf_groups": 61
+    },
+    "Rice___LeafBlast": {
+      "precision": 0.7021,
+      "recall": 0.7586,
+      "f1": 0.7293,
+      "images": 87,
+      "leaf_groups": 78
+    },
+    "apple___apple scab": {
+      "precision": 1.0,
+      "recall": 0.9706,
+      "f1": 0.9851,
+      "images": 68,
+      "leaf_groups": 25
+    },
+    "apple___black rot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "images": 67,
+      "leaf_groups": 24
+    },
+    "apple___cedar apple rust": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "images": 29,
+      "leaf_groups": 19
+    },
+    "apple___healthy": {
+      "precision": 1.0,
+      "recall": 0.9944,
+      "f1": 0.9972,
+      "images": 177,
+      "leaf_groups": 68
+    },
+    "cherry (including sour)___healthy": {
+      "precision": 0.9833,
+      "recall": 0.9833,
+      "f1": 0.9833,
+      "images": 60,
+      "leaf_groups": 6
+    },
+    "cherry (including sour)___powdery mildew": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "images": 113,
+      "leaf_groups": 30
+    },
+    "corn (maize)___cercospora leaf spot gray leaf spot": {
+      "precision": 0.8868,
+      "recall": 0.8545,
+      "f1": 0.8704,
+      "images": 55,
+      "leaf_groups": 38
+    },
+    "corn (maize)___common rust": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "images": 128,
+      "leaf_groups": 108
+    },
+    "corn (maize)___healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "images": 125,
+      "leaf_groups": 44
+    },
+    "corn (maize)___northern leaf blight": {
+      "precision": 0.9259,
+      "recall": 0.9434,
+      "f1": 0.9346,
+      "images": 106,
+      "leaf_groups": 86
+    },
+    "grape___black rot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "images": 127,
+      "leaf_groups": 16
+    },
+    "grape___esca (black measles)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "images": 149,
+      "leaf_groups": 28
+    },
+    "grape___healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "images": 26,
+      "leaf_groups": 1
+    },
+    "grape___leaf blight (isariopsis leaf spot)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "images": 116,
+      "leaf_groups": 22
+    },
+    "orange___haunglongbing (citrus greening)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "images": 594,
+      "leaf_groups": 76
+    },
+    "peach___bacterial spot": {
+      "precision": 0.992,
+      "recall": 1.0,
+      "f1": 0.996,
+      "images": 248,
+      "leaf_groups": 104
+    },
+    "peach___healthy": {
+      "precision": 0.975,
+      "recall": 1.0,
+      "f1": 0.9873,
+      "images": 39,
+      "leaf_groups": 16
+    },
+    "pepper, bell___bacterial spot": {
+      "precision": 1.0,
+      "recall": 0.9907,
+      "f1": 0.9953,
+      "images": 107,
+      "leaf_groups": 35
+    },
+    "pepper, bell___healthy": {
+      "precision": 0.9874,
+      "recall": 0.9874,
+      "f1": 0.9874,
+      "images": 159,
+      "leaf_groups": 21
+    },
+    "potato___early blight": {
+      "precision": 0.9907,
+      "recall": 0.9815,
+      "f1": 0.986,
+      "images": 108,
+      "leaf_groups": 51
+    },
+    "potato___healthy": {
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "images": 16,
+      "leaf_groups": 7
+    },
+    "potato___late blight": {
+      "precision": 0.973,
+      "recall": 1.0,
+      "f1": 0.9863,
+      "images": 108,
+      "leaf_groups": 55
+    },
+    "squash___powdery mildew": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "images": 198,
+      "leaf_groups": 77
+    },
+    "strawberry___healthy": {
+      "precision": 1.0,
+      "recall": 0.9388,
+      "f1": 0.9684,
+      "images": 49,
+      "leaf_groups": 19
+    },
+    "strawberry___leaf scorch": {
+      "precision": 0.9917,
+      "recall": 1.0,
+      "f1": 0.9959,
+      "images": 120,
+      "leaf_groups": 35
+    },
+    "tomato___bacterial spot": {
+      "precision": 0.9738,
+      "recall": 0.9738,
+      "f1": 0.9738,
+      "images": 229,
+      "leaf_groups": 54
+    },
+    "tomato___early blight": {
+      "precision": 0.9464,
+      "recall": 0.9815,
+      "f1": 0.9636,
+      "images": 108,
+      "leaf_groups": 63
+    },
+    "tomato___healthy": {
+      "precision": 0.9822,
+      "recall": 0.9765,
+      "f1": 0.9794,
+      "images": 170,
+      "leaf_groups": 52
+    },
+    "tomato___late blight": {
+      "precision": 1.0,
+      "recall": 0.9757,
+      "f1": 0.9877,
+      "images": 206,
+      "leaf_groups": 119
+    },
+    "tomato___leaf mold": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "images": 102,
+      "leaf_groups": 39
+    },
+    "tomato___septoria leaf spot": {
+      "precision": 1.0,
+      "recall": 0.9843,
+      "f1": 0.9921,
+      "images": 191,
+      "leaf_groups": 66
+    },
+    "tomato___spider mites two-spotted spider mite": {
+      "precision": 0.9526,
+      "recall": 1.0,
+      "f1": 0.9757,
+      "images": 181,
+      "leaf_groups": 53
+    },
+    "tomato___target spot": {
+      "precision": 0.929,
+      "recall": 0.9536,
+      "f1": 0.9412,
+      "images": 151,
+      "leaf_groups": 39
+    },
+    "tomato___tomato mosaic virus": {
+      "precision": 0.9444,
+      "recall": 1.0,
+      "f1": 0.9714,
+      "images": 34,
+      "leaf_groups": 7
+    },
+    "tomato___tomato yellow leaf curl virus": {
+      "precision": 1.0,
+      "recall": 0.9862,
+      "f1": 0.993,
+      "images": 578,
+      "leaf_groups": 111
+    }
+  }
+}

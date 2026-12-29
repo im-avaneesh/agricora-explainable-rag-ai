@@ -1,49 +1,60 @@
-# Byte-compiled / optimized / DLL files
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-
-# C extensions
-*.so
-
-# Virtual environments
 venv/
-env/
-ENV/
-env.bak/
-venv.bak/
+.venv/
+.pytest_cache/
 
-# Environment variables
+# Secrets and local data
 .env
-.env.local
-
-# Database
+.env.*
+!.env.example
 *.db
 *.sqlite3
+.DS_Store
+.idea/
+.vscode/
 
-# Uploads and User Data
+# User uploads and generated heatmaps
 static/uploads/*
 !static/uploads/.gitkeep
 static/heatmaps/*
 !static/heatmaps/.gitkeep
 
-# Ignore large ML Models if hosting elsewhere, 
-# but for this project we might want to keep the metadata.
-# models/*.keras
+# Datasets, training runs and indexes are too large for git. The final model is tracked.
+/image data/
+/dataset/
+/Data_set/
+/artifacts/
+/models/*
+!/models/v2/
+/models/v2/*
+!/models/v2/model.keras
+!/models/v2/classes.json
+!/models/v2/calibration.json
+/data/ake_chroma_db/
+/data/knowledge_index*/
 
-# IDE / OS specific files
-.DS_Store
-.idea/
-.vscode/
-*.swp
+# Third-party PDFs. data/knowledge/manifest.csv lists what they are.
+*.pdf
+/data/knowledge_library/
+/data/holding/
+/data/trusted_documents/
+/static/kb/
 
-# Datasets and Large Folders
-dataset/
-Data_set/
-data/ake_chroma_db/
-image data/
-models/
-
-# Machine Learning
-.keras/
-
+# College report and slides
+*.tex
+/references.bib
+*.key
+*.pptx
+/bg/
+/tmp_keynote/
+/extracted_chapters/
+/Demo_Images/
+/confusion_matrix_v2.png
+/training_curves_v2.png
+/dashboard_page.png
+/diagnose_page.png
+/history_page.png
+/homepage_dark.png
+/result_page.png

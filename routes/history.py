@@ -1,11 +1,10 @@
-from flask import Blueprint, render_template, current_app
-from services.history_tracker import HistoryTracker
+from flask import Blueprint, current_app, render_template
 
-history_bp = Blueprint('history', __name__)
+from services.history import History
 
-@history_bp.route('/history')
+history_bp = Blueprint("history", __name__)
+
+
+@history_bp.route("/history")
 def history():
-    tracker = HistoryTracker()
-    records = tracker.get_recent_history(limit=50)
-    
-    return render_template('history.html', records=records)
+    return render_template("history.html", records=History(current_app.config["HISTORY_DB"]).recent(50))
