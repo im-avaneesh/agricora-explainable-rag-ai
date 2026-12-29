@@ -217,5 +217,12 @@ docs/DECISIONS.md     Why things are built this way
 
 ## Data
 
-The images use the class names of the public PlantVillage dataset, plus cassava and rice leaf sets. The original download
-links were not recorded. Images and documents belong to their owners and are not covered by this repository.
+The images come from the public PlantVillage dataset, plus cassava and rice leaf sets.
+
+- **Pepper, potato and tomato:** [Plant Village Dataset](https://www.kaggle.com/datasets/adilmubashirchaudhry/plant-village-dataset)
+  on Kaggle, a modified subset of PlantVillage shared by Adil Mubashir Chaudhry. Its page gives the licence as CC BY-NC-SA 4.0,
+  which does not allow commercial use. By file name, it contains all of this project's pepper and potato photos and
+  88% of its tomato photos.
+- **The other crops, and the remaining tomato photos:** the download links were not recorded.
+
+Images and documents belong to their owners and are not covered by this repository.
